@@ -68,7 +68,7 @@
 
 **Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, réponse) :**
 
-…
+Le navigateur appele le controlleur grace au URL ( configurer dans routes.php ) et ensuite le controlleur appele le model et ce dernier va parler a la db pour la collection des donnes et ensuite le controlleur vas renvoyer la reponse a la navigateur entant que JSON
 
 ---
 
