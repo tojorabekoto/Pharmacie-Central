@@ -100,10 +100,27 @@ Le navigateur appele le controlleur grace au URL ( configurer dans routes.php ) 
 
 **Pistes de recherche traitées :**
 
-| Piste | Réponse en 3 à 5 lignes | Source consultée |
+| Piste | Réponse | Source |
 |---|---|---|
-| … | … | … |
-
+| Stocker un mot de passe | On ne le garde pas en clair. On utilise `password_hash()` et `password_verify()`. | OWASP Password Storage |
+| Session ou jeton | On prend la session PHP. Le serveur retient qui est connecté. | OWASP Session Management |
+| Authentification vs autorisation | Authentification : qui je suis. Autorisation : ce que je peux faire. | OWASP Authorization |
+| Où vérifier les droits | Dans le serveur, au début de chaque route sensible. | OWASP Authorization |
+| Une route | Elle relie une adresse à une fonction : `Flight::route('GET /produits', ...)`. | Documentation Flight |
+| Adresse inexistante | On affiche une page 404 avec `Flight::map('notFound', ...)`. | Documentation Flight |
+| Pagination | Côté serveur, avec `LIMIT` et `OFFSET`. | Documentation SQLite |
+| Trier et filtrer | Dans la requête SQL, avec `WHERE` et `ORDER BY`. | Documentation SQLite |
+| Problème N+1 | Trop de requêtes. On les regroupe avec un `JOIN`. | Documentation PHP, PDO |
+| Identifiant inexistant | On affiche la page 404. | Documentation Flight |
+| Où valider | Dans le serveur, avant d'écrire en base. | OWASP Input Validation |
+| Double envoi | Après l'envoi, on fait `Flight::redirect()`. | Documentation Flight |
+| Suppression | Logique si lié à des commandes. Sinon définitive. | Documentation SQLite |
+| Donnée liée | `RESTRICT` bloque la suppression. `CASCADE` supprime aussi le reste. | Documentation SQLite |
+| Indicateurs | Ventes du jour, ruptures de stock, produits bientôt périmés. **Source à trouver.** | À trouver |
+| Quel graphique | Courbe pour le temps. Barres pour comparer. | Data to Viz |
+| Vérification en plus | On redemande le mot de passe actuel. | OWASP Authentication |
+| États d'un écran | Chargement, succès, erreur, vide. | Nielsen Norman Group |
+| Erreur sans détail | Message simple pour l'utilisateur. Détails dans les logs. | OWASP Error Handling |
 ---
 
 ## Étape 5 : Modèle de données et base SQLite
