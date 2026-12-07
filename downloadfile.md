@@ -13,7 +13,7 @@
 | ETU 2 (numéro étudiant du membre 2) | ETU4289 |
 | Contexte choisi (gargote, papeterie, autre) | Gestion de Pharmacie |
 | Nom du projet | Pharmacie Central |
-| Adresse du dépôt Git | … |
+| Adresse du dépôt Git | https://github.com/tojorabekoto/Pharmacie-Central.git |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
