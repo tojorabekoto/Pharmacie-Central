@@ -102,7 +102,7 @@ Le navigateur appele le controlleur grace au URL ( configurer dans routes.php ) 
 
 | Piste | Réponse | Source |
 |---|---|---|
-| Stocker un mot de passe | On ne le garde pas en clair. On utilise `password_hash()` et `password_verify()`. | OWASP Password Storage |
+| Stocker un mot de passe | On ne le garde pas en clair. On utilise `password_hash()` et `password_verify()` . | OWASP Password Storage |
 | Session ou jeton | On prend la session PHP. Le serveur retient qui est connecté. | OWASP Session Management |
 | Authentification vs autorisation | Authentification : qui je suis. Autorisation : ce que je peux faire. | OWASP Authorization |
 | Où vérifier les droits | Dans le serveur, au début de chaque route sensible. | OWASP Authorization |
