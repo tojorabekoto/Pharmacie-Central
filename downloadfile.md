@@ -7,9 +7,9 @@
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (nom, prénom) | RAKOTOARISOA Thonny Yves |
+| Membre 1 (nom, prénom) | etu4389 |
 | ETU 1 (numéro étudiant du membre 1) | ETU4389 |
-| Membre 2 (nom, prénom) | RABEKOTO Tojo Harinjaka Célorea |
+| Membre 2 (nom, prénom) | tojorabekoto |
 | ETU 2 (numéro étudiant du membre 2) | ETU4289 |
 | Contexte choisi (gargote, papeterie, autre) | Gestion de Pharmacie |
 | Nom du projet | Pharmacie Central |
