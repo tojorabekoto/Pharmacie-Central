@@ -74,15 +74,29 @@ Le navigateur appele le controlleur grace au URL ( configurer dans routes.php ) 
 
 ## Étape 4 : Cahier des charges et note de recherche
 
-- [ ] Cahier des charges lu par les deux membres
-- [ ] Rôles et droits de chaque rôle définis (tableau ci-dessous)
+- [x] Cahier des charges lu par les deux membres
+- [x] Rôles et droits de chaque rôle définis (tableau ci-dessous)
 - [ ] Réponses aux pistes de recherche commencées
 
 **Droits par rôle :**
 
 | Action | Visiteur | Utilisateur | Gestionnaire | Administrateur |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Consulter les produits | Oui | Oui | Oui | Oui |
+| Consulter les catégories | Oui | Oui | Oui | Oui |
+| Consulter les stocks | Non | Oui | Oui | Oui |
+| Consulter les commandes | Non | Oui | Oui | Oui |
+| Créer une commande | Non | Oui | Oui | Oui |
+| Modifier une commande | Non | Non | Oui | Oui |
+| Annuler une commande | Non | Oui | Oui | Oui |
+| Ajouter un produit | Non | Non | Oui | Oui |
+| Modifier un produit | Non | Non | Oui | Oui |
+| Supprimer un produit | Non | Non | Oui | Oui |
+| Gérer les stocks | Non | Non | Oui | Oui |
+| Consulter les ventes | Non | Non | Oui | Oui |
+| Consulter les statistiques de vente | Non | Non | Oui | Oui |
+| Gérer les utilisateurs | Non | Non | Non | Oui |
+| Gérer les rôles et permissions | Non | Non | Non | Oui |
 
 **Pistes de recherche traitées :**
 
