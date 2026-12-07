@@ -23,10 +23,10 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Organisation du binôme | À faire | … |
-| 2 | Environnement installé | À faire | … |
-| 3 | Premier « Hello » avec Flight | À faire | … |
-| 4 | Cahier des charges lu et note de recherche commencée | À faire | … |
+| 1 | Organisation du binôme | Fini | 7/12/2026 |
+| 2 | Environnement installé | Fini | 7/12/2026 |
+| 3 | Premier « Hello » avec Flight | Fini | 7/12/2026 |
+| 4 | Cahier des charges lu et note de recherche commencée | Fini | 7/12/2026 |
 | 5 | Modèle de données et base SQLite | À faire | … |
 | 6 | Première entité de bout en bout (clients) | À faire | … |
 | 7 | Authentification et rôles | À faire | … |
@@ -40,7 +40,7 @@
 - [x] Contexte et nom du projet choisis
 - [x] Dépôt Git partagé créé, les deux membres y ont accès
 - [x] `.gitignore` en place (au minimum `vendor/`)
-- [ ] Règles de travail écrites (branches, messages de commit)
+- [x] Règles de travail écrites (branches, messages de commit)
 
 **Répartition du travail pour cette étape :** …
 
@@ -162,8 +162,8 @@ Le navigateur appele le controlleur grace au URL ( configurer dans routes.php ) 
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Inscription | [ ] | … | … |
-| Connexion avec mot de passe haché | [ ] | … | … |
+| Inscription | [ ] | 8/12/2026 | … |
+| Connexion avec mot de passe haché | [ ] | 8/12/2026 | … |
 | Déconnexion | [ ] | … | … |
 | Protection des pages selon le rôle | [ ] | … | … |
 | Contrôle des droits sur chaque route | [ ] | … | … |
