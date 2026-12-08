@@ -209,9 +209,9 @@ Gestion des erreurs et tests du bon fonctionnement de l'application.
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Inscription | [ ] | 8/12/2026 | … |
-| Connexion avec mot de passe haché | [ ] | 8/12/2026 | … |
-| Déconnexion | [ ] | … | … |
+| Inscription | [x] | 8/12/2026 | ETU4289 |
+| Connexion avec mot de passe haché | [x] | 8/12/2026 | ETU4289 |
+| Déconnexion | [x] | 8/12/2026 | ETU4289 |
 | Protection des pages selon le rôle | [ ] | … | … |
 | Contrôle des droits sur chaque route | [ ] | … | … |
 

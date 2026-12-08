@@ -3,7 +3,12 @@
 declare(strict_types=1);
 
 use App\Controllers\HomeController;
+use App\Controllers\AuthController;
 
 Flight::route('GET /', [HomeController::class, 'index']);
-Flight::route('GET /bonjour/@nom', [HomeController::class, 'bonjour']);
-Flight::route('GET /api/info', [HomeController::class, 'info']);
+Flight::route('GET /register', [HomeController::class, 'register']);
+Flight::route('POST /register', [AuthController::class, 'registerPost']);
+
+Flight::route('GET /login', [HomeController::class, 'login']);
+Flight::route('POST /login', [AuthController::class, 'loginPost']);
+
