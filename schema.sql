@@ -43,11 +43,39 @@ create table role_permission(
 
 -- le tables essentiels pour gestion pharmacie:
 
+create table categorie(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom varchar(50) not null,
+    description varchar(255)
+);
+
+create table fournisseur(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom varchar(50) not null,
+    email varchar(100) not null unique,
+    telephone varchar(20) not null
+);
+
 create table medicament(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nom varchar(50) not null,
+    description varchar(255),
     prix REAL NOT NULL CHECK (prix >= 0),
-    quantite INTEGER NOT NULL DEFAULT 0 CHECK (quantite >= 0)
+    -- quantite INTEGER NOT NULL DEFAULT 0 CHECK (quantite >= 0),
+    fournisseur_id int not null,
+    categorie_id int not null,
+    foreign key (fournisseur_id) references fournisseur(id) ON DELETE CASCADE,
+    foreign key (categorie_id) references categorie(id) ON DELETE CASCADE
+);
+
+create table lot(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    medicament_id int not null,
+    number_lot varchar(255) not null,
+    date_fabrication TEXT NOT NULL,
+    date_expiration TEXT NOT NULL,
+    quantite INTEGER NOT NULL DEFAULT 0 CHECK (quantite >= 0),
+    foreign key (medicament_id) references medicament(id) ON DELETE CASCADE,
 );
 
 create table commande(
@@ -68,6 +96,5 @@ create table commande_medicament(
     foreign key (commande_id) references commande(id) ON DELETE CASCADE,
     foreign key (medicament_id) references medicament(id) ON DELETE CASCADE
 );
-
 
 
