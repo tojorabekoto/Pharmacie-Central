@@ -130,7 +130,7 @@ Le navigateur appele le controlleur grace au URL ( configurer dans routes.php ) 
 - [x] Fichier `schema.sql` écrit
 - [x] Fichier `seed.sql` avec des données de démonstration
 - [x] Base SQLite créée à partir des scripts
-- [ ] Connexion PDO fonctionnelle
+- [x] Connexion PDO fonctionnelle
 
 **Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
 
@@ -176,7 +176,14 @@ Nous avons choisi la suppression physique, car aucune colonne de suppression log
 
 La règle `ON DELETE CASCADE` permet de supprimer automatiquement les données associées lorsqu'un enregistrement parent est supprimé.
 
-**Difficultés rencontrées :** …
+
+**Difficultés rencontrées :** 
+Conception de la base de données et organisation des relations entre les différentes entités.
+Gestion des rôles et des permissions des utilisateurs.
+Organisation du stock par lots et gestion des dates de péremption.
+Mise en place de la connexion entre PHP et SQLite avec PDO.
+Organisation du code selon l'architecture MVC avec Flight PHP.
+Gestion des erreurs et tests du bon fonctionnement de l'application.
 
 ---
 
