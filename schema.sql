@@ -1,49 +1,73 @@
-create database pharmacie;
-use pharmacie;
+-- create database pharmacie;
+-- use pharmacie;
 
--- create table admin(
---     id int primary key auto_increment,
---     nom varchar(50) not null,
---     prenom varchar(50) not null,
---     email varchar(100) not null unique,
---     mot_de_passe varchar(255) not null
--- );
+PRAGMA foreign_keys = ON;
 
--- le tables essentiels :
+-- user / role et permission 
 
 create table user(
-    id int primary key auto_increment,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     nom varchar(50) not null,
     prenom varchar(50) not null,
     email varchar(100) not null unique,
     mot_de_passe varchar(255) not null
 );
 
+create table role(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom varchar(50) not null unique
+);
+
+create table user_role(
+    -- id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id int not null,
+    role_id int not null,
+    primary key (user_id, role_id),
+    foreign key (user_id) references user(id) ON DELETE CASCADE,
+    foreign key (role_id) references role(id) ON DELETE CASCADE
+);
+
+create table permission(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom varchar(50) not null unique
+);
+
+create table role_permission(
+    -- id INTEGER PRIMARY KEY AUTOINCREMENT,
+    role_id int not null,
+    permission_id int not null,
+    primary key (role_id, permission_id),
+    foreign key (role_id) references role(id) ON DELETE CASCADE,
+    foreign key (permission_id) references permission(id) ON DELETE CASCADE
+);
+
+-- le tables essentiels pour gestion pharmacie:
+
 create table medicament(
-    id int primary key auto_increment,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     nom varchar(50) not null,
-    prix decimal(10,2) not null,
-    quantite int not null
+    prix REAL NOT NULL CHECK (prix >= 0),
+    quantite INTEGER NOT NULL DEFAULT 0 CHECK (quantite >= 0)
 );
 
 create table commande(
-    id int primary key auto_increment,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id int not null,
-    date_commande datetime not null,
-    total decimal(10,2) not null,
-    foreign key (user_id) references user(id)
+    date_commande TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    total REAL NOT NULL DEFAULT 0,
+    foreign key (user_id) references user(id) ON DELETE CASCADE
 );
 
 create table commande_medicament(
-    id int primary key auto_increment,
+    -- id INTEGER PRIMARY KEY AUTOINCREMENT,
     commande_id int not null,
     medicament_id int not null,
-    quantite int not null,
+    prix_unitaire REAL NOT NULL CHECK (prix_unitaire >= 0),
+    quantite INTEGER NOT NULL DEFAULT 0 CHECK (quantite >= 0),
     primary key (commande_id, medicament_id),
-    foreign key (commande_id) references commande(id),
-    foreign key (medicament_id) references medicament(id)
+    foreign key (commande_id) references commande(id) ON DELETE CASCADE,
+    foreign key (medicament_id) references medicament(id) ON DELETE CASCADE
 );
 
--- role et permission user
 
 
