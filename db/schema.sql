@@ -61,7 +61,7 @@ create table medicament(
     nom varchar(50) not null,
     description varchar(255),
     prix REAL NOT NULL CHECK (prix >= 0),
-    -- quantite INTEGER NOT NULL DEFAULT 0 CHECK (quantite >= 0),
+    -- quantite INTEGER NOT NULL DEFAULT 0 CHECK (quantite > 0),
     fournisseur_id int not null,
     categorie_id int not null,
     foreign key (fournisseur_id) references fournisseur(id) ON DELETE CASCADE,
@@ -74,8 +74,9 @@ create table lot(
     number_lot varchar(255) not null,
     date_fabrication TEXT NOT NULL,
     date_expiration TEXT NOT NULL,
-    quantite INTEGER NOT NULL DEFAULT 0 CHECK (quantite >= 0),
-    foreign key (medicament_id) references medicament(id) ON DELETE CASCADE,
+    quantite INTEGER NOT NULL DEFAULT 0 CHECK (quantite > 0),
+    UNIQUE (medicament_id, number_lot),
+    foreign key (medicament_id) references medicament(id) ON DELETE CASCADE
 );
 
 create table commande(
@@ -91,7 +92,7 @@ create table commande_medicament(
     commande_id int not null,
     medicament_id int not null,
     prix_unitaire REAL NOT NULL CHECK (prix_unitaire >= 0),
-    quantite INTEGER NOT NULL DEFAULT 0 CHECK (quantite >= 0),
+    quantite INTEGER NOT NULL DEFAULT 0 CHECK (quantite > 0),
     primary key (commande_id, medicament_id),
     foreign key (commande_id) references commande(id) ON DELETE CASCADE,
     foreign key (medicament_id) references medicament(id) ON DELETE CASCADE
