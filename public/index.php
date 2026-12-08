@@ -13,4 +13,8 @@ if (str_ends_with($script, '/public/index.php')
     $_SERVER['SCRIPT_NAME'] = substr($script, 0, -strlen('/public/index.php')) . '/index.php';
 }
 
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
+
 require __DIR__ . '/../app/bootstrap.php';

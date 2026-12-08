@@ -5,27 +5,32 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use Flight;
+use App\model\PharmacieModel;
 
 class HomeController
 {
     public function index(): void
-    {
-        $this->afficher('accueil', 'Accueil', ['version' => PHP_VERSION]);
-    }
+{
+    try {
+        $model = new PharmacieModel();
 
-    public function bonjour(string $nom): void
-    {
-        $this->afficher('bonjour', 'Bonjour', ['nom' => urldecode($nom)]);
-    }
+        $connected = $model->testConnection();
+        if ($connected) {
+            Flight::render('accueil', ['connected' => true]);
+        } else {
+            Flight::render('accueil', ['connected' => false]);
+        }
+        
+        // var_dump($connected);
 
-    public function info(): void
-    {
-        Flight::json([
-            'php' => PHP_VERSION,
-            'framework' => 'Flight',
-        ]);
+    } catch (\Throwable $e) {
+        echo '<pre>';
+        echo get_class($e) . "\n";
+        echo $e->getMessage() . "\n";
+        echo $e->getFile() . ':' . $e->getLine();
+        echo '</pre>';
     }
-
+}
     private function afficher(string $vue, string $titre, array $donnees): void
     {
         Flight::render($vue, $donnees, 'contenu');

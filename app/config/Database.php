@@ -36,6 +36,8 @@ class Database
             $options[PDO::SQLITE_ATTR_OPEN_FLAGS] = PDO::SQLITE_OPEN_READWRITE;
         }
 
-        return self::$connection = new PDO('sqlite:' . $path, null, null, $options);
+        $connection = new PDO('sqlite:' . $path, null, null, $options);
+        $connection->exec('PRAGMA foreign_keys = ON');
+        return self::$connection = $connection;
     }
 }

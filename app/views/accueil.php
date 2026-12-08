@@ -1,7 +1,9 @@
-<?php $base = rtrim(Flight::request()->base, '/'); ?>
-<h1>Flight PHP fonctionne</h1>
-<p>Version de PHP : <strong><?= htmlspecialchars($version) ?></strong></p>
-<ul>
-    <li><a href="<?= htmlspecialchars($base) ?>/bonjour/ITU">/bonjour/ITU</a></li>
-    <li><a href="<?= htmlspecialchars($base) ?>/api/info">/api/info</a> (JSON)</li>
-</ul>
+<?php if ($connected): ?>
+    <p style="color: green;">
+        ✓ Database connected successfully!
+    </p>
+<?php else: ?>
+    <p style="color: red;">
+        ✗ Database connection failed!
+    </p>
+<?php endif; ?>
