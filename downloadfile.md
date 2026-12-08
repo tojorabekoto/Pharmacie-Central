@@ -134,7 +134,47 @@ Le navigateur appele le controlleur grace au URL ( configurer dans routes.php ) 
 
 **Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
 
-…
+# Entités retenues et choix importants
+
+1. Entités retenues
+
+Pour notre application de gestion de pharmacie, nous avons retenu les entités suivantes :
+
+| Entité | Rôle |
+| --- | --- |
+| `user` | Stocker les informations des utilisateurs. |
+| `role` | Définir les rôles des utilisateurs. |
+| `user_role` | Associer les utilisateurs à leurs rôles. |
+| `permission` | Stocker les permissions disponibles. |
+| `role_permission` | Associer les permissions aux rôles. |
+| `categorie` | Classer les médicaments par catégorie. |
+| `fournisseur` | Enregistrer les fournisseurs. |
+| `medicament` | Stocker les informations des médicaments. |
+| `lot` | Gérer les lots, les quantités et les dates d'expiration. |
+| `commande` | Enregistrer les commandes effectuées. |
+| `commande_medicament` | Associer les médicaments aux commandes avec leurs prix et quantités. |
+
+2. Choix des clés
+
+Chaque table possède une clé primaire `id` auto-incrémentée, sauf les tables d'association (`user_role`, `role_permission` et `commande_medicament`) qui utilisent des clés primaires composées.
+
+Les clés étrangères permettent de relier les différentes tables.
+
+3. Contraintes
+
+Nous avons utilisé plusieurs contraintes :
+
+- `NOT NULL` pour les champs obligatoires.
+- `UNIQUE` pour éviter les doublons.
+- `CHECK` pour contrôler les prix et les quantités.
+- `DEFAULT` pour définir des valeurs automatiques.
+- `FOREIGN KEY` pour garantir l'intégrité des relations.
+
+4. Suppression des données
+
+Nous avons choisi la suppression physique, car aucune colonne de suppression logique (`is_deleted` ou `deleted_at`) n'a été ajoutée.
+
+La règle `ON DELETE CASCADE` permet de supprimer automatiquement les données associées lorsqu'un enregistrement parent est supprimé.
 
 **Difficultés rencontrées :** …
 
