@@ -16,10 +16,22 @@ class ClientModel
         $this->db = Database::getConnection();
     }
 
-    public function listClients(): array
+    public function countClients(): int
     {
-        $sql = 'SELECT id, nom, prenom, email, telephone FROM client ORDER BY nom, prenom, id';
+        return (int) $this->db->query('SELECT COUNT(*) FROM client')->fetchColumn();
+    }
 
-        return $this->db->query($sql)->fetchAll();
+    public function listClients(int $limit, int $offset): array
+    {
+        $sql = 'SELECT id, nom, prenom, email, telephone
+                FROM client
+                ORDER BY nom, prenom, id
+                LIMIT :limit OFFSET :offset';
+        $statement = $this->db->prepare($sql);
+        $statement->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $statement->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $statement->execute();
+
+        return $statement->fetchAll();
     }
 }

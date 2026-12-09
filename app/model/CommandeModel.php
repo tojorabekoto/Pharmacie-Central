@@ -16,11 +16,24 @@ class CommandeModel
         $this->db = Database::getConnection();
     }
 
-    public function listCommand(): array
+    public function countCommandes(): int
     {
-        $sql = 'SELECT id, client_id, date_commande, total FROM commande
-                ORDER BY date_commande DESC, id DESC';
+        return (int) $this->db->query('SELECT COUNT(*) FROM commande')->fetchColumn();
+    }
 
-        return $this->db->query($sql)->fetchAll();
+    public function listCommand(int $limit, int $offset): array
+    {
+        $sql = 'SELECT commande.id, client.nom AS client_nom, client.prenom AS client_prenom,
+                       commande.date_commande, commande.total
+                FROM commande
+                INNER JOIN client ON client.id = commande.client_id
+                ORDER BY commande.date_commande DESC, commande.id DESC
+                LIMIT :limit OFFSET :offset';
+        $statement = $this->db->prepare($sql);
+        $statement->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $statement->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $statement->execute();
+
+        return $statement->fetchAll();
     }
 }

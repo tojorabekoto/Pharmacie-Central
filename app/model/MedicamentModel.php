@@ -16,11 +16,22 @@ class MedicamentModel
         $this->db = Database::getConnection();
     }
 
-        public function getAllMedicaments(): array
+    public function countMedicaments(): int
     {
-        $sql = "SELECT * FROM medicament";
-        $stmt = $this->db->query($sql);
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return (int) $this->db->query('SELECT COUNT(*) FROM medicament')->fetchColumn();
     }
 
+    public function getAllMedicaments(int $limit, int $offset): array
+    {
+        $sql = 'SELECT id, nom, prix
+                FROM medicament
+                ORDER BY nom, id
+                LIMIT :limit OFFSET :offset';
+        $statement = $this->db->prepare($sql);
+        $statement->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $statement->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $statement->execute();
+
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
