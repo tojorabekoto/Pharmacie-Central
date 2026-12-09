@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\controller;
+namespace App\Controllers;  
 
 use App\model\PharmacieModel;
 

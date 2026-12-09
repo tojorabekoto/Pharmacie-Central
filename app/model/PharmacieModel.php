@@ -24,4 +24,5 @@ class PharmacieModel
             return false;
         }
     }
+
 }

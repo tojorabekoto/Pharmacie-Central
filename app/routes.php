@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 use App\Controllers\HomeController;
 use App\Controllers\AuthController;
+use App\Controllers\MedicamentController;
 
-Flight::route('GET /', [HomeController::class, 'index']);
+Flight::route('GET /', [HomeController::class, 'accueil']);
 Flight::route('GET /register', [HomeController::class, 'register']);
 Flight::route('POST /register', [AuthController::class, 'registerPost']);
 
@@ -13,3 +14,4 @@ Flight::route('GET /login', [HomeController::class, 'login']);
 Flight::route('POST /login', [AuthController::class, 'loginPost']);
 
 Flight::route('GET /admin', [AuthController::class, 'admin']);
+Flight::route('GET /medicaments', [MedicamentController::class, 'getAllMedicaments']);

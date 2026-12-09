@@ -82,34 +82,5 @@ class AuthModel
         return true;
     }
 
-    // public function checkUserRole(int $userId): array
-    // {
-    //     $sql = "SELECT r.nom AS role
-    //             FROM user u
-    //             JOIN user_role ur ON u.id = ur.user_id
-    //             JOIN role r ON ur.role_id = r.id
-    //             WHERE u.id = 1";
-    //             // WHERE u.id = :userId";
-
-    //     $stmt = $this->db->prepare($sql);
-    //     $stmt->execute([':userId' => $userId]);
-
-    //     return $stmt->fetchAll(PDO::FETCH_COLUMN);
-    // }
-
-    // public function checkPagePer
-
-    // public function checkPermissions(int $userId): array
-    // {
-    //     $sql = "SELECT p.nom AS permission
-    //             FROM user u
-    //             JOIN user_role up ON u.id = up.user_id
-    //             JOIN permission p ON up.role_id = p.id
-    //             WHERE u.id = 4";
-
-    //     $stmt = $this->db->prepare($sql);
-    //     $stmt->execute([':userId' => $userId]);
-
-    //     return $stmt->fetchAll(PDO::FETCH_COLUMN);
-    // }
+    
 }

@@ -32,6 +32,11 @@ class HomeController
         }
     }
 
+    public function accueil(): void
+    {
+        Flight::render('accueil');
+    }
+
     public function register(): void
     {
         Flight::render('register');
@@ -42,15 +47,9 @@ class HomeController
         Flight::render('login');
     }
 
-    public function admin(): void
+    public function home(): void
     {
-        session_start();
-        if (!isset($_SESSION['user'])) {
-            header('Location: /login');
-            exit();
-        }
-        // Flight::render('admin');
-        Flight::render('admin', ['user' => $_SESSION['user']]);
+        Flight::render('home');
     }
     
     
