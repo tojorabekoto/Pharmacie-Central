@@ -128,8 +128,11 @@ VALUES
 -- 10. COMMANDES
 -- =====================================
 
+INSERT INTO client (id, nom, prenom, email)
+SELECT id, nom, prenom, email FROM user WHERE id IN (2, 3);
+
 INSERT INTO commande
-(id, user_id, date_commande, total)
+(id, client_id, date_commande, total)
 VALUES
 (1, 3, '2026-12-01 09:30:00', 14500),
 (2, 2, '2026-12-02 14:15:00', 9500);
