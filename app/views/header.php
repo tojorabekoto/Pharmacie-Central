@@ -1,3 +1,11 @@
+<?php
+$activeSection = $activeSection ?? match (basename($_SERVER['PHP_SELF'])) {
+    'index.php' => 'medicaments',
+    'client.php' => 'clients',
+    'commande.php' => 'commandes',
+    default => '',
+};
+?>
 <header class="header">
     <div class="logo">
         <div class="logo-icon">+</div>
@@ -6,17 +14,17 @@
 
     <nav class="navbar">
         <a href="medicaments"
-           class="<?= basename($_SERVER['PHP_SELF']) == 'index.php' ? 'active' : '' ?>">
+           class="<?= $activeSection === 'medicaments' ? 'active' : '' ?>">
             Medicaments
         </a>
 
         <a href="clients"
-           class="<?= basename($_SERVER['PHP_SELF']) == 'client.php' ? 'active' : '' ?>">
+           class="<?= $activeSection === 'clients' ? 'active' : '' ?>">
             Clients
         </a>
 
         <a href="commandes"
-           class="<?= basename($_SERVER['PHP_SELF']) == 'commande.php' ? 'active' : '' ?>">
+           class="<?= $activeSection === 'commandes' ? 'active' : '' ?>">
             Commandes
         </a>
     </nav>

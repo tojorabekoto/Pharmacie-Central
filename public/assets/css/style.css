@@ -242,38 +242,36 @@ footer {
 }
 
 .error-container {
-    width: 90%;
-    max-width: 450px;
-    margin: 100px auto;
-    padding: 40px;
+    max-width: 560px;
+    margin: clamp(30px, 8vw, 72px) auto;
+    padding: clamp(28px, 6vw, 56px) 20px;
     text-align: center;
     background: #ffffff;
     border: 1px solid #e5eee8;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.error-container .count {
+    display: inline-block;
+    margin-bottom: 16px;
 }
 
 .error-container h1 {
-    font-size: 80px;
-    color: #e74c3c;
-    margin-bottom: 15px;
-}
-
-.error-container h2 {
-    color: #263b33;
-    margin-bottom: 15px;
+    color: #203c31;
+    font-size: clamp(24px, 5vw, 32px);
+    margin-bottom: 10px;
 }
 
 .error-container p {
-    color: #84918a;
-    margin-bottom: 25px;
+    color: #53665c;
+    margin-bottom: 24px;
     line-height: 1.6;
 }
 
 .error-container .btn-retour {
     display: inline-block;
     padding: 12px 25px;
-    background: #15865d;
+    background: #117550;
     color: white;
     text-decoration: none;
     border-radius: 8px;
@@ -283,6 +281,11 @@ footer {
 
 .error-container .btn-retour:hover {
     background: #106b49;
+}
+
+.error-container .btn-retour:focus-visible {
+    outline: 2px solid #117550;
+    outline-offset: 3px;
 }
 
 .footer {
