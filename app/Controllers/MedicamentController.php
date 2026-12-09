@@ -16,9 +16,10 @@ class MedicamentController
         $this->model = new MedicamentModel();
     }
 
-    public function getAllMedicaments(): void
+    public function getAllMedicaments(): array
     {
-        Flight::json($this->model->getAllMedicaments());
-        // return $medicaments;
+        // Flight::json(
+        $medicaments = $this->model->getAllMedicaments();
+        return $medicaments;
     }
 }

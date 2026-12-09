@@ -16,7 +16,7 @@ class MedicamentModel
         $this->db = Database::getConnection();
     }
 
-    public function getAllMedicaments(): array
+        public function getAllMedicaments(): array
     {
         $sql = "SELECT * FROM medicament";
         $stmt = $this->db->query($sql);
