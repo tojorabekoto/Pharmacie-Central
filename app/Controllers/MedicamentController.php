@@ -38,4 +38,24 @@ class MedicamentController
             'totalItems' => $totalItems,
         ]);
     }
+
+    public function getMedicamentDetails(string $id): void
+    {
+        $medicamentId = filter_var($id, FILTER_VALIDATE_INT);
+        if ($medicamentId === false || $medicamentId < 1) {
+            Flight::notFound();
+            return;
+        }
+
+        $medicament = $this->model->getMedicamentById($medicamentId);
+        if ($medicament === null) {
+            Flight::notFound();
+            return;
+        }
+
+        Flight::render('medicament_detail', [
+            'medicament' => $medicament,
+            'lots' => $this->model->getLotsForMedicament($medicamentId),
+        ]);
+    }
 }

@@ -156,6 +156,16 @@ body {
     font-weight: 600;
 }
 
+.medicament-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.medicament-link:hover {
+    color: #15865d;
+    text-decoration: underline;
+}
+
 .price {
     color: #15865d;
     font-size: 15px;
@@ -306,4 +316,69 @@ footer {
 .pagination a:hover {
     background: #15865d;
     color: #ffffff;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #15865d;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.detail-card {
+    margin-top: 20px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e5eee8;
+    border-radius: 12px;
+}
+
+.detail-card h2 {
+    margin-bottom: 18px;
+    color: #203c31;
+    font-size: 18px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+.detail-grid dt {
+    margin-bottom: 6px;
+    color: #84918a;
+    font-size: 12px;
+}
+
+.detail-grid dd {
+    color: #263b33;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.lot-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.lot-table th,
+.lot-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e5eee8;
+}
+
+.lot-table th {
+    color: #718078;
+    font-size: 12px;
 }

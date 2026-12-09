@@ -30,13 +30,15 @@
 
             <?php foreach ($medicaments as $medicament): ?>
 
+                <a class="medicament-link" href="medicaments/<?= (int) $medicament['id'] ?>">
+
                 <div class="medicament-item">
 
                     <div class="medicament-info">
                         <div class="medicament-icon">✚</div>
 
                         <h3>
-                            <?= htmlspecialchars($medicament["nom"]) ?>
+                                <?= htmlspecialchars($medicament["nom"]) ?>
                         </h3>
                     </div>
 
@@ -45,6 +47,9 @@
                     </span>
 
                 </div>
+
+                </a>
+
 
             <?php endforeach; ?>
 

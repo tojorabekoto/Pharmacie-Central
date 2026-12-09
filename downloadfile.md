@@ -193,7 +193,7 @@ Gestion des erreurs et tests du bon fonctionnement de l'application.
 |---|---|---|---|
 | Liste | [x] | 9/12/2026 | ETU4389 |
 | Pagination | [x] | 9/12/2026 | ETU4289 , ETU4389 |
-| Détail | [ ] | … | … |
+| Détail | [x] | 9/12/2026 | ETU4289 |
 | Page 404 pour un identifiant inexistant | [ ] | … | … |
 | Formulaire de création avec validation côté serveur | [ ] | … | … |
 | Modification | [ ] | … | … |
