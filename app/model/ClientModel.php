@@ -16,9 +16,9 @@ class ClientModel
         $this->db = Database::getConnection();
     }
 
-    public function listUsers(): array
+    public function listClients(): array
     {
-        $sql = 'SELECT id, nom, prenom, email FROM "user" ORDER BY nom, prenom, id';
+        $sql = 'SELECT id, nom, prenom, email, telephone FROM client ORDER BY nom, prenom, id';
 
         return $this->db->query($sql)->fetchAll();
     }

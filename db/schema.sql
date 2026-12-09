@@ -79,12 +79,20 @@ create table lot(
     foreign key (medicament_id) references medicament(id) ON DELETE CASCADE
 );
 
+create table client(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom varchar(50) not null,
+    prenom varchar(50) not null,
+    email varchar(100),
+    telephone varchar(20)
+);
+
 create table commande(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id int not null,
+    client_id int not null,
     date_commande TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     total REAL NOT NULL DEFAULT 0,
-    foreign key (user_id) references user(id) ON DELETE CASCADE
+    foreign key (client_id) references client(id) ON DELETE CASCADE
 );
 
 create table commande_medicament(

@@ -18,7 +18,7 @@ class CommandeModel
 
     public function listCommand(): array
     {
-        $sql = 'SELECT id, user_id, date_commande, total FROM commande
+        $sql = 'SELECT id, client_id, date_commande, total FROM commande
                 ORDER BY date_commande DESC, id DESC';
 
         return $this->db->query($sql)->fetchAll();
