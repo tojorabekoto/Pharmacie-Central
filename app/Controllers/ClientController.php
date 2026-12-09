@@ -38,4 +38,31 @@ class ClientController
             'totalItems' => $totalItems,
         ]);
     }
+
+    public function getClientDetails(string $id): void
+    {
+        $clientId = filter_var($id, FILTER_VALIDATE_INT);
+        if ($clientId === false || $clientId < 1) {
+            Flight::notFound();
+            return;
+        }
+
+        $client = $this->model->getClientById($clientId);
+        if ($client === null) {
+            Flight::notFound();
+            return;
+        }
+
+        $pageValue = $_GET['page'] ?? '1';
+        $requestedPage = is_string($pageValue) || is_int($pageValue)
+            ? filter_var($pageValue, FILTER_VALIDATE_INT)
+            : false;
+        $listPage = $requestedPage !== false && $requestedPage > 0 ? $requestedPage : 1;
+
+        Flight::render('client_detail', [
+            'client' => $client,
+            'commandes' => $this->model->getCommandesForClient($clientId),
+            'listPage' => $listPage,
+        ]);
+    }
 }

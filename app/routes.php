@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Controllers\HomeController;
 use App\Controllers\AuthController;
+use App\Controllers\ClientController;
 use App\Controllers\MedicamentController;
 
 Flight::route('GET /', [HomeController::class, 'accueil']);
@@ -18,4 +19,5 @@ Flight::route('GET /medicaments', [MedicamentController::class, 'getAllMedicamen
 Flight::route('GET /medicaments/@id', [MedicamentController::class, 'getMedicamentDetails']);
 
 Flight::route('GET /commandes', [App\Controllers\CommandeController::class, 'getAllCommandes']);
-Flight::route('GET /clients', [App\Controllers\ClientController::class, 'getAllClients']);
+Flight::route('GET /clients', [ClientController::class, 'getAllClients']);
+Flight::route('GET /clients/@id', [ClientController::class, 'getClientDetails']);

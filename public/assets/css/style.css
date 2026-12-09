@@ -366,19 +366,23 @@ footer {
     overflow-x: auto;
 }
 
-.lot-table {
+.lot-table,
+.detail-table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
 }
 
 .lot-table th,
-.lot-table td {
+.lot-table td,
+.detail-table th,
+.detail-table td {
     padding: 12px;
     border-bottom: 1px solid #e5eee8;
 }
 
-.lot-table th {
+.lot-table th,
+.detail-table th {
     color: #718078;
     font-size: 12px;
 }

@@ -34,4 +34,32 @@ class ClientModel
 
         return $statement->fetchAll();
     }
+
+    public function getClientById(int $id): ?array
+    {
+        $statement = $this->db->prepare(
+            'SELECT id, nom, prenom, email, telephone
+             FROM client
+             WHERE id = :id'
+        );
+        $statement->bindValue(':id', $id, PDO::PARAM_INT);
+        $statement->execute();
+        $client = $statement->fetch(PDO::FETCH_ASSOC);
+
+        return $client === false ? null : $client;
+    }
+
+    public function getCommandesForClient(int $clientId): array
+    {
+        $statement = $this->db->prepare(
+            'SELECT id, date_commande, total
+             FROM commande
+             WHERE client_id = :client_id
+             ORDER BY date_commande DESC, id DESC'
+        );
+        $statement->bindValue(':client_id', $clientId, PDO::PARAM_INT);
+        $statement->execute();
+
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

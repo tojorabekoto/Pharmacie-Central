@@ -30,6 +30,8 @@
 
             <?php foreach ($clients as $client): ?>
 
+               <a class="medicament-link" href="clients/<?= (int) $client['id'] ?>?page=<?= $currentPage ?>">
+
                 <div class="medicament-item">
 
                     <div class="medicament-info">
@@ -37,7 +39,7 @@
 
                         <div>
                             <h3>
-                                <?= htmlspecialchars($client["nom"] . " " . $client["prenom"]) ?>
+                                    <?= htmlspecialchars($client["nom"] . " " . $client["prenom"]) ?>
                             </h3>
 
                             <p class="item-description">
@@ -54,6 +56,9 @@
                     </span>
 
                 </div>
+
+                </a>
+
 
             <?php endforeach; ?>
 
