@@ -1,3 +1,4 @@
+<h3>Page public</h3>
 <?php if ($connected): ?>
     <p style="color: green;">
         ✓ Database connected successfully!

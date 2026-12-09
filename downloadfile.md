@@ -212,7 +212,7 @@ Gestion des erreurs et tests du bon fonctionnement de l'application.
 | Inscription | [x] | 8/12/2026 | ETU4289 |
 | Connexion avec mot de passe haché | [x] | 8/12/2026 | ETU4289 |
 | Déconnexion | [x] | 8/12/2026 | ETU4289 |
-| Protection des pages selon le rôle | [ ] | … | … |
+| Protection des pages selon le rôle | [x] | 8/12/2026 | ETU4289 |
 | Contrôle des droits sur chaque route | [ ] | … | … |
 
 **Test de sécurité réalisé (exemple : changer l'identifiant dans l'adresse) et résultat :**

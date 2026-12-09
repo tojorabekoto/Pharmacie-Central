@@ -46,7 +46,8 @@ INSERT INTO permission (id, nom) VALUES
 (6, 'gerer_stock'),
 (7, 'gerer_commandes'),
 (8, 'consulter_medicaments'),
-(9, 'consulter_commandes');
+(9, 'consulter_commandes'),
+(10, 'acces_admin');
 
 -- =====================================
 -- 5. ROLE PERMISSION

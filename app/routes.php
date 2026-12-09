@@ -12,3 +12,4 @@ Flight::route('POST /register', [AuthController::class, 'registerPost']);
 Flight::route('GET /login', [HomeController::class, 'login']);
 Flight::route('POST /login', [AuthController::class, 'loginPost']);
 
+Flight::route('GET /admin', [AuthController::class, 'admin']);

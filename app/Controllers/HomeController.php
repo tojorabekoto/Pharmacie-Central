@@ -41,6 +41,17 @@ class HomeController
     {
         Flight::render('login');
     }
+
+    public function admin(): void
+    {
+        session_start();
+        if (!isset($_SESSION['user'])) {
+            header('Location: /login');
+            exit();
+        }
+        // Flight::render('admin');
+        Flight::render('admin', ['user' => $_SESSION['user']]);
+    }
     
     
 }

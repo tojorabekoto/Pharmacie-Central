@@ -109,4 +109,29 @@ class AuthController
 
         Flight::redirect('/login');
     }
+
+    public function admin(): void
+    {
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
+        if (!isset($_SESSION['user']['id'])) {
+            Flight::redirect('/login');
+            return;
+        }
+
+        if (
+        $this->model->authorize(
+            (int) $_SESSION['user']['id'],
+            'acces_admin'
+        )) {
+            Flight::render('admin', ['user' => $_SESSION['user']]);
+        } else {
+            Flight::halt(403, 'Accès refusé !');
+        }
+
+        // echo ($_SESSION['user']['id']);
+
+        // Flight::render('admin');
+    }
 }
