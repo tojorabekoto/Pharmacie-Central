@@ -1,4 +1,4 @@
 /vendor/
-# /db/pharmacie.db
+/db/pharmacie.db
 
 # git add db/pharmacie.db
