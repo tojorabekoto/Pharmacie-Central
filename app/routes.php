@@ -7,7 +7,15 @@ use App\Controllers\AuthController;
 use App\Controllers\ClientController;
 use App\Controllers\MedicamentController;
 
-Flight::route('GET /', [HomeController::class, 'accueil']);
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+
+// Flight::route('GET /', [HomeController::class, 'medicamenst']);
+Flight::route('GET /', [MedicamentController::class, 'getAllMedicaments']);
+
+Flight::route('GET /logout', [AuthController::class, 'logout']);
+
 Flight::route('GET /register', [HomeController::class, 'register']);
 Flight::route('POST /register', [AuthController::class, 'registerPost']);
 
@@ -19,5 +27,5 @@ Flight::route('GET /medicaments', [MedicamentController::class, 'getAllMedicamen
 Flight::route('GET /medicaments/@id', [MedicamentController::class, 'getMedicamentDetails']);
 
 Flight::route('GET /commandes', [App\Controllers\CommandeController::class, 'getAllCommandes']);
-Flight::route('GET /clients', [ClientController::class, 'getAllClients']);
+Flight::route('GET /clients', [AuthController::class, 'adminclient']);
 Flight::route('GET /clients/@id', [ClientController::class, 'getClientDetails']);

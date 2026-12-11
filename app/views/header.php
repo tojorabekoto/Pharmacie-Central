@@ -6,6 +6,33 @@ $activeSection = $activeSection ?? match (basename($_SERVER['PHP_SELF'])) {
     default => '',
 };
 ?>
+
+<?php if (isset($_SESSION['user'])): ?>
+
+    <div class="user-info">
+        <span>Connecté en tant que</span>
+        <strong>
+            <?= htmlspecialchars(
+                $_SESSION['user']['nom'] . ' ' .
+                $_SESSION['user']['prenom'] . ' (' .
+                $_SESSION['user']['email'] . ')',
+                ENT_QUOTES,
+                'UTF-8'
+            ) ?>
+        </strong>
+        <a href="/logout" class="logout-link">Déconnexion</a>
+    </div>
+
+<?php else: ?>
+
+    <a href="/login">
+    <div class="user-info guest">
+        Vous n'êtes pas connecté.
+    </div>
+    </a>
+
+<?php endif; ?>
+
 <header class="header">
     <div class="logo">
         <div class="logo-icon">+</div>

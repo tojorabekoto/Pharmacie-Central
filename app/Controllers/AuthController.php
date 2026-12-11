@@ -7,6 +7,8 @@ namespace App\Controllers;
 use App\model\AuthModel;
 use Flight;
 
+use App\Controllers\ClientController;
+
 class AuthController
 {
     private AuthModel $model;
@@ -110,28 +112,21 @@ class AuthController
         Flight::redirect('/login');
     }
 
-    public function admin(): void
+    public function adminclient(): void
     {
-        if (session_status() !== PHP_SESSION_ACTIVE) {
-            session_start();
-        }
         if (!isset($_SESSION['user']['id'])) {
-            Flight::redirect('/login');
+            Flight::render('access_denied');
             return;
         }
 
-        if (
-        $this->model->authorize(
+        if ($this->model->authorize(
             (int) $_SESSION['user']['id'],
             'acces_admin'
         )) {
-            Flight::render('admin', ['user' => $_SESSION['user']]);
-        } else {
-            Flight::halt(403, 'Accès refusé !');
+            (new ClientController())->getAllClients();
+            return;
         }
 
-        // echo ($_SESSION['user']['id']);
-
-        // Flight::render('admin');
+        Flight::render('access_denied');
     }
 }

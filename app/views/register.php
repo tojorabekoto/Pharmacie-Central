@@ -19,7 +19,8 @@
 
         <div class="auth-header">
             <h1>Créer un compte</h1>
-            <p>Rejoignez votre espace de gestion de pharmacie.</p>
+            <h3><a href="/">go to accueil</a></h3>
+            <p>ou Rejoignez votre espace de gestion de pharmacie.</p>
         </div>
 
         <form action="/register" method="POST">

@@ -389,3 +389,24 @@ footer {
     color: #718078;
     font-size: 12px;
 }
+
+/* USER SESSION */
+.user-info {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    color: #718078;
+    font-size: 13px;
+}
+
+.user-info strong {
+    color: #15865d;
+    font-weight: 600;
+}
+
+.user-info.guest {
+    color: #84918a;
+    font-style: italic;
+}

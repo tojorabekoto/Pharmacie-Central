@@ -19,7 +19,8 @@
 
         <div class="auth-header">
             <h1>Bon retour !</h1>
-            <p>Connectez-vous à votre espace de gestion.</p>
+            <h3><a href="/">go to accueil</a></h3>
+            <p>ou Connectez-vous à votre espace de gestion.</p>
         </div>
 
         <form action="/login" method="POST">

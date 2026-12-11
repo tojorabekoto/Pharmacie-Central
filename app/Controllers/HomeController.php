@@ -32,9 +32,9 @@ class HomeController
         }
     }
 
-    public function accueil(): void
+    public function medicaments(): void
     {
-        Flight::render('accueil');
+        Flight::render('medicaments');
     }
 
     public function register(): void
@@ -47,10 +47,6 @@ class HomeController
         Flight::render('login');
     }
 
-    public function home(): void
-    {
-        Flight::render('home');
-    }
     
     
 }
