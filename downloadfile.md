@@ -7,7 +7,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (nom, prénom) | etu4389 |
+| Membre 1 (nom, prénom) | ETU004389 |
 | ETU 1 (numéro étudiant du membre 1) | ETU4389 |
 | Membre 2 (nom, prénom) | tojorabekoto |
 | ETU 2 (numéro étudiant du membre 2) | ETU4289 |

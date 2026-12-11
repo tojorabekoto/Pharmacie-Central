@@ -40,9 +40,15 @@
                     <div class="medicament-info">
                         <div class="medicament-icon">✚</div>
 
+                        <div>
                         <h3>
                                 <?= htmlspecialchars($medicament["nom"]) ?>
                         </h3>
+                        
+                        <p class="item-description">
+                            <?= htmlspecialchars($medicament["categorie"] ?? '') ?>
+                        </p>
+                    </div>
                     </div>
 
                     <span class="price">

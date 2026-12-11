@@ -8,13 +8,13 @@
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (user git) | … |
-| ETU 1 (numéro étudiant du membre 1) | … |
-| Membre 2 (user git) | … |
-| ETU 2 (numéro étudiant du membre 2) | … |
+| Membre 1 (user git) | ETU004389 |
+| ETU 1 (numéro étudiant du membre 1) | ETU4389 |
+| Membre 2 (user git) | tojorabekoto |
+| ETU 2 (numéro étudiant du membre 2) | ETU4289 |
 | Contexte choisi (gargote, papeterie, autre) | … |
-| Nom du projet | … |
-| Adresse du dépôt Git | … |
+| Nom du projet | Pharmacie Central |
+| Adresse du dépôt Git | https://github.com/tojorabekoto/Pharmacie-Central |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
@@ -23,9 +23,9 @@
 ## Prérequis : niveau 1 validé
 
 - [x] Inscription, connexion et déconnexion fonctionnent (mot de passe haché)
-- [ ] Les rôles et la protection des routes fonctionnent
-- [ ] Les clients : liste, détail, création, modification et suppression avec confirmation
-- [ ] La base SQLite se recrée à partir de `schema.sql` et `seed.sql`
+- [x] Les rôles et la protection des routes fonctionnent
+- [x] Les clients : liste, détail, création, modification et suppression avec confirmation
+- [x] La base SQLite se recrée à partir de `schema.sql` et `seed.sql`
 - [ ] Le `README` permet de lancer le projet
 
 **Points du niveau 1 encore fragiles à corriger avant de continuer :** …
@@ -36,7 +36,7 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Produits et catégories | À faire | … |
+| 1 | Produits et catégories | Fini | 11/12/2026 |
 | 2 | Commandes et lignes de commande | À faire | … |
 | 3 | Tri, recherche et filtres | À faire | … |
 | 4 | Formulaires complets | À faire | … |
@@ -54,10 +54,10 @@
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
 | Tables `Category` et `Product` ajoutées au schéma | [x] | 8/12/2026 | ETU4289 |
-| Liste des produits avec leur catégorie | [ ] | … | … |
+| Liste des produits avec leur catégorie | [x] | 11/12/2026 | ETU4289 |
 | Détail d'un produit | [x] | 8/12/2026 | ETU4289 , ETU4389 |
-| Création et modification d'un produit (prix, stock, catégorie) | [ ] | … | … |
-| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [ ] | … | … |
+| Création et modification d'un produit (prix, stock, catégorie) | [x] | 11/12/2026 | ETU4289 |
+| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [x] | 11/12/2026 | ETU4289 |
 
 **Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :**
 

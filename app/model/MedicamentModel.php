@@ -23,9 +23,14 @@ class MedicamentModel
 
     public function getAllMedicaments(int $limit, int $offset): array
     {
-        $sql = 'SELECT id, nom, prix
+        $sql = 'SELECT medicament.id,
+                    medicament.nom,
+                    medicament.prix,
+                    categorie.nom AS categorie
                 FROM medicament
-                ORDER BY id DESC
+                LEFT JOIN categorie
+                ON categorie.id = medicament.categorie_id
+                ORDER BY medicament.id DESC
                 LIMIT :limit OFFSET :offset';
         $statement = $this->db->prepare($sql);
         $statement->bindValue(':limit', $limit, PDO::PARAM_INT);
