@@ -25,7 +25,7 @@ class MedicamentModel
     {
         $sql = 'SELECT id, nom, prix
                 FROM medicament
-                ORDER BY nom, id
+                ORDER BY id DESC
                 LIMIT :limit OFFSET :offset';
         $statement = $this->db->prepare($sql);
         $statement->bindValue(':limit', $limit, PDO::PARAM_INT);
@@ -37,19 +37,25 @@ class MedicamentModel
 
     public function getMedicamentById(int $id): ?array
     {
-        $sql = 'SELECT medicament.id, medicament.nom, medicament.description, medicament.prix,
-                       categorie.nom AS categorie_nom,
-                       categorie.description AS categorie_description,
-                       fournisseur.nom AS fournisseur_nom,
-                       fournisseur.email AS fournisseur_email,
-                       fournisseur.telephone AS fournisseur_telephone,
-                       (SELECT COALESCE(SUM(lot.quantite), 0)
-                        FROM lot
-                        WHERE lot.medicament_id = medicament.id) AS stock
-                FROM medicament
-                LEFT JOIN categorie ON categorie.id = medicament.categorie_id
-                LEFT JOIN fournisseur ON fournisseur.id = medicament.fournisseur_id
-                WHERE medicament.id = :id';
+        $sql = $sql = 'SELECT medicament.id,
+               medicament.nom,
+               medicament.description,
+               medicament.prix,
+               medicament.fournisseur_id,
+               medicament.categorie_id,
+               categorie.nom AS categorie_nom,
+               categorie.description AS categorie_description,
+               fournisseur.nom AS fournisseur_nom,
+               fournisseur.email AS fournisseur_email,
+               fournisseur.telephone AS fournisseur_telephone,
+               (SELECT COALESCE(SUM(lot.quantite), 0)
+                FROM lot
+                WHERE lot.medicament_id = medicament.id) AS stock
+        FROM medicament
+        LEFT JOIN categorie ON categorie.id = medicament.categorie_id
+        LEFT JOIN fournisseur ON fournisseur.id = medicament.fournisseur_id
+        WHERE medicament.id = :id';
+
         $statement = $this->db->prepare($sql);
         $statement->bindValue(':id', $id, PDO::PARAM_INT);
         $statement->execute();
