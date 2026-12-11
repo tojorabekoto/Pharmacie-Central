@@ -23,6 +23,10 @@
             <span class="count">
                 <?= $totalItems ?> médicaments
             </span>
+
+            <a href="/medicaments/create" class="btn-retour">
+                + Ajouter un médicament
+            </a>
         </div>
 
         <div class="medicament-list">
@@ -45,9 +49,32 @@
                         <?= number_format((float) $medicament["prix"], 0, ',', ' ') ?> Ar
                     </span>
 
+                <?php if (isset($_SESSION['user']['id'])): ?>
+
+                    <div class="client-actions">
+
+                        <a href="/medicaments/<?= (int) $medicament['id'] ?>/edit"
+                        class="btn-retour">
+                        Modifier
+                        </a>
+
+                        <form
+                            action="/medicaments/<?= (int) $medicament['id'] ?>/delete"
+                            method="POST"
+                            onsubmit="return confirm('Voulez-vous vraiment supprimer ce médicament ?');"
+                        >
+                            <button type="submit" class="btn-delete">
+                                Supprimer
+                            </button>
+                        </form>
+
+                    </div>
+
+                <?php endif; ?>
+
                 </div>
 
-                </a>
+                </a>    
 
 
             <?php endforeach; ?>
@@ -67,6 +94,7 @@
                 <?php endif; ?>
             </nav>
         <?php endif; ?>
+        
 
     </main>
 

@@ -144,4 +144,193 @@ class ClientController
             ]);
         }
     }        
+
+    public function edit(string $id): void
+{
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        session_start();
+    }
+
+    if (
+        !isset($_SESSION['user']['id']) ||
+        !$this->authModel->authorize(
+            (int) $_SESSION['user']['id'],
+            'acces_admin'
+        )
+    ) {
+        Flight::render('access_denied');
+        return;
+    }
+
+    $clientId = filter_var(
+        $id,
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1]]
+    );
+
+    $client = $clientId === false
+        ? null
+        : $this->model->getClientById($clientId);
+
+    if ($client === null) {
+        Flight::response()->status(404);
+
+        Flight::render('erreur', [
+            'titre' => 'Client introuvable',
+            'message' => 'Impossible de modifier ce client.',
+            'returnUrl' => '/clients',
+            'basePath' => rtrim(Flight::request()->base, '/') . '/',
+        ]);
+
+        return;
+    }
+
+    Flight::render('client_edit', [
+        'client' => $client,
+    ]);
+}
+
+public function update(string $id): void
+{
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        session_start();
+    }
+
+    if (
+        !isset($_SESSION['user']['id']) ||
+        !$this->authModel->authorize(
+            (int) $_SESSION['user']['id'],
+            'acces_admin'
+        )
+    ) {
+        Flight::render('access_denied');
+        return;
+    }
+
+    $clientId = filter_var(
+        $id,
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1]]
+    );
+
+    if ($clientId === false) {
+        Flight::notFound();
+        return;
+    }
+
+    $client = $this->model->getClientById($clientId);
+
+    if ($client === null) {
+        Flight::response()->status(404);
+        Flight::render('erreur', [
+            'titre' => 'Client introuvable',
+            'message' => 'Ce client n’existe pas.',
+            'returnUrl' => '/clients',
+            'basePath' => rtrim(Flight::request()->base, '/') . '/',
+        ]);
+        return;
+    }
+
+    $nom = trim($_POST['nom'] ?? '');
+    $prenom = trim($_POST['prenom'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $telephone = trim($_POST['telephone'] ?? '');
+
+    if ($nom === '' || $prenom === '') {
+        Flight::render('client_edit', [
+            'client' => array_merge($client, [
+                'nom' => $nom,
+                'prenom' => $prenom,
+                'email' => $email,
+                'telephone' => $telephone,
+            ]),
+            'error' => 'Le nom et le prénom sont obligatoires.',
+        ]);
+        return;
+    }
+
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        Flight::render('client_edit', [
+            'client' => array_merge($client, [
+                'nom' => $nom,
+                'prenom' => $prenom,
+                'email' => $email,
+                'telephone' => $telephone,
+            ]),
+            'error' => 'Adresse email invalide.',
+        ]);
+        return;
+    }
+
+    try {
+        $this->model->updateClient(
+            $clientId,
+            $nom,
+            $prenom,
+            $email !== '' ? $email : null,
+            $telephone !== '' ? $telephone : null
+        );
+
+        Flight::redirect('/clients/' . $clientId);
+
+    } catch (\PDOException $e) {
+        Flight::render('client_edit', [
+            'client' => array_merge($client, [
+                'nom' => $nom,
+                'prenom' => $prenom,
+                'email' => $email,
+                'telephone' => $telephone,
+            ]),
+            'error' => 'Erreur lors de la modification du client.',
+        ]);
+    }
+}
+
+    public function delete(string $id): void
+{
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        session_start();
+    }
+
+    // Vérification administrateur
+    if (
+        !isset($_SESSION['user']['id']) ||
+        !$this->authModel->authorize(
+            (int) $_SESSION['user']['id'],
+            'acces_admin'
+        )
+    ) {
+        Flight::render('access_denied');
+        return;
+    }
+
+    // Vérification de l'identifiant
+    $clientId = filter_var(
+        $id,
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1]]
+    );
+
+    if ($clientId === false) {
+        Flight::notFound();
+        return;
+    }
+
+    // Vérification de l'existence du client
+    $client = $this->model->getClientById($clientId);
+
+    if ($client === null) {
+        Flight::notFound();
+        return;
+    }
+
+    try {
+        $this->model->deleteClient($clientId);
+
+        Flight::redirect('/clients');
+
+    } catch (\PDOException $e) {
+        Flight::halt(500, 'Erreur lors de la suppression du client.');
+    }
+}
 }

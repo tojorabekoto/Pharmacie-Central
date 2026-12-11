@@ -70,4 +70,97 @@ class MedicamentModel
 
         return $statement->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function getCategories(): array
+    {
+        return $this->db
+            ->query('SELECT id, nom FROM categorie ORDER BY nom')
+            ->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function getFournisseurs(): array
+    {
+        return $this->db
+            ->query('SELECT id, nom FROM fournisseur ORDER BY nom')
+            ->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function createMedicament(
+        string $nom,
+        ?string $description,
+        float $prix,
+        int $fournisseurId,
+        int $categorieId
+    ): bool {
+        $sql = 'INSERT INTO medicament
+                (nom, description, prix, fournisseur_id, categorie_id)
+                VALUES (:nom, :description, :prix, :fournisseur_id, :categorie_id)';
+
+        $statement = $this->db->prepare($sql);
+
+        return $statement->execute([
+            ':nom' => $nom,
+            ':description' => $description,
+            ':prix' => $prix,
+            ':fournisseur_id' => $fournisseurId,
+            ':categorie_id' => $categorieId,
+        ]);
+    }
+
+    public function updateMedicament(
+        int $id,
+        string $nom,
+        ?string $description,
+        float $prix,
+        int $fournisseurId,
+        int $categorieId
+    ): bool {
+        $sql = 'UPDATE medicament
+                SET nom = :nom,
+                    description = :description,
+                    prix = :prix,
+                    fournisseur_id = :fournisseur_id,
+                    categorie_id = :categorie_id
+                WHERE id = :id';
+
+        $statement = $this->db->prepare($sql);
+
+        return $statement->execute([
+            ':id' => $id,
+            ':nom' => $nom,
+            ':description' => $description,
+            ':prix' => $prix,
+            ':fournisseur_id' => $fournisseurId,
+            ':categorie_id' => $categorieId,
+        ]);
+    }
+
+    public function deleteMedicament(int $id): bool
+    {
+        $statement = $this->db->prepare(
+            'DELETE FROM medicament WHERE id = :id'
+        );
+
+        return $statement->execute([':id' => $id]);
+    }
+
+    public function fournisseurExists(int $id): bool
+    {
+        $statement = $this->db->prepare(
+            'SELECT COUNT(*) FROM fournisseur WHERE id = :id'
+        );
+        $statement->execute([':id' => $id]);
+
+        return (int) $statement->fetchColumn() > 0;
+    }
+
+    public function categorieExists(int $id): bool
+    {
+        $statement = $this->db->prepare(
+            'SELECT COUNT(*) FROM categorie WHERE id = :id'
+        );
+        $statement->execute([':id' => $id]);
+
+        return (int) $statement->fetchColumn() > 0;
+    }
 }

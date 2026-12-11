@@ -52,13 +52,37 @@
                                 <?php endif; ?>
                             </p>
                         </div>
+                        
                     </div>
 
                     <span class="client-id">
                         #<?= $client["id"] ?>
                     </span>
 
+                    <?php if (isset($_SESSION['user']['id'])): ?>
+
+                        <div class="client-actions">
+
+                            <a href="/clients/<?= (int) $client['id'] ?>/edit"
+                            class="btn-retour">
+                                Modifier
+                            </a>
+
+                            <form
+                                action="/clients/<?= (int) $client['id'] ?>/delete"
+                                method="POST"
+                                onsubmit="return confirm('Voulez-vous vraiment supprimer ce client ? Cette action supprimera également ses commandes.');"
+                            >
+                                <button type="submit" class="btn-delete">
+                                    Supprimer
+                                </button>
+                            </form>
+
+                        </div>
+
+                    <?php endif; ?>
                 </div>
+                
 
                 </a>
 

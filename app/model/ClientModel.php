@@ -87,4 +87,40 @@ class ClientModel
             ':telephone' => $telephone,
         ]);
     }
+
+    public function updateClient(
+    int $id,
+    string $nom,
+    string $prenom,
+    ?string $email,
+    ?string $telephone
+    ): bool {
+        $sql = 'UPDATE client
+                SET nom = :nom,
+                    prenom = :prenom,
+                    email = :email,
+                    telephone = :telephone
+                WHERE id = :id';
+
+        $statement = $this->db->prepare($sql);
+
+        return $statement->execute([
+            ':nom' => $nom,
+            ':prenom' => $prenom,
+            ':email' => $email,
+            ':telephone' => $telephone,
+            ':id' => $id,
+        ]);
+    }
+
+    public function deleteClient(int $id): bool
+    {
+        $statement = $this->db->prepare(
+            'DELETE FROM client WHERE id = :id'
+        );
+
+        return $statement->execute([
+            ':id' => $id
+        ]);
+    }
 }

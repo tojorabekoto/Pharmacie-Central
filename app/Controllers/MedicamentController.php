@@ -6,16 +6,19 @@ namespace App\Controllers;
 
 use Flight;
 use App\model\MedicamentModel;
+use App\model\AuthModel;
 
 class MedicamentController
 {
     private const ITEMS_PER_PAGE = 13;
 
     private MedicamentModel $model;
+    private AuthModel $authModel;
 
     public function __construct()
     {
         $this->model = new MedicamentModel();
+        $this->authModel = new AuthModel();
     }
 
     public function getAllMedicaments(): void
@@ -67,4 +70,282 @@ class MedicamentController
             'lots' => $this->model->getLotsForMedicament($medicamentId),
         ]);
     }
+
+    public function create(): void
+    {
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
+
+        if (
+            !isset($_SESSION['user']['id']) ||
+            !$this->authModel->authorize(
+                (int) $_SESSION['user']['id'],
+                'acces_admin'
+            )
+        ) {
+            Flight::render('access_denied');
+            return;
+        }
+
+        Flight::render('medicament_create', [
+            'categories' => $this->model->getCategories(),
+            'fournisseurs' => $this->model->getFournisseurs(),
+        ]);
+    }
+
+    public function createPost(): void
+    {
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
+
+        if (
+            !isset($_SESSION['user']['id']) ||
+            !$this->authModel->authorize(
+                (int) $_SESSION['user']['id'],
+                'acces_admin'
+            )
+        ) {
+            Flight::render('access_denied');
+            return;
+        }
+
+        $nom = trim($_POST['nom'] ?? '');
+        $description = trim($_POST['description'] ?? '');
+        $prix = $_POST['prix'] ?? '';
+        $fournisseurId = filter_var(
+            $_POST['fournisseur_id'] ?? null,
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1]]
+        );
+        $categorieId = filter_var(
+            $_POST['categorie_id'] ?? null,
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1]]
+        );
+
+        $prixValide = is_string($prix) &&
+            $prix !== '' &&
+            is_numeric($prix) &&
+            is_finite((float) $prix) &&
+            (float) $prix >= 0;
+
+        if (
+            $nom === '' ||
+            strlen($nom) > 50 ||
+            !$prixValide ||
+            $fournisseurId === false ||
+            $categorieId === false ||
+            !$this->model->fournisseurExists($fournisseurId) ||
+            !$this->model->categorieExists($categorieId)
+        ) {
+            Flight::render('medicament_create', [
+                'error' => 'Veuillez vérifier les informations saisies.',
+                'categories' => $this->model->getCategories(),
+                'fournisseurs' => $this->model->getFournisseurs(),
+            ]);
+            return;
+        }
+
+        try {
+            $this->model->createMedicament(
+                $nom,
+                $description !== '' ? $description : null,
+                (float) $prix,
+                $fournisseurId,
+                $categorieId
+            );
+
+            Flight::redirect('/medicaments');
+
+        } catch (\PDOException $e) {
+            Flight::render('medicament_create', [
+                'error' => 'Erreur lors de la création du médicament.',
+                'categories' => $this->model->getCategories(),
+                'fournisseurs' => $this->model->getFournisseurs(),
+            ]);
+        }
+    }
+
+    public function edit(string $id): void
+    {
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
+
+        if (
+            !isset($_SESSION['user']['id']) ||
+            !$this->authModel->authorize(
+                (int) $_SESSION['user']['id'],
+                'acces_admin'
+            )
+        ) {
+            Flight::render('access_denied');
+            return;
+        }
+
+        $medicamentId = filter_var(
+            $id,
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1]]
+        );
+
+        $medicament = $medicamentId === false
+            ? null
+            : $this->model->getMedicamentById($medicamentId);
+
+        if ($medicament === null) {
+            Flight::response()->status(404);
+            Flight::render('erreur', [
+                'titre' => 'Médicament introuvable',
+                'message' => 'Impossible de modifier ce médicament.',
+                'returnUrl' => '/medicaments',
+                'basePath' => rtrim(Flight::request()->base, '/') . '/',
+            ]);
+            return;
+        }
+
+        Flight::render('medicament_edit', [
+            'medicament' => $medicament,
+            'categories' => $this->model->getCategories(),
+            'fournisseurs' => $this->model->getFournisseurs(),
+        ]);
+    }
+
+    public function update(string $id): void
+{
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        session_start();
+    }
+
+    if (
+        !isset($_SESSION['user']['id']) ||
+        !$this->authModel->authorize(
+            (int) $_SESSION['user']['id'],
+            'acces_admin'
+        )
+    ) {
+        Flight::render('access_denied');
+        return;
+    }
+
+    $medicamentId = filter_var(
+        $id,
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1]]
+    );
+
+    $medicament = $medicamentId === false
+        ? null
+        : $this->model->getMedicamentById($medicamentId);
+
+    if ($medicament === null) {
+        Flight::notFound();
+        return;
+    }
+
+    $nom = trim($_POST['nom'] ?? '');
+    $description = trim($_POST['description'] ?? '');
+    $prix = $_POST['prix'] ?? '';
+
+    $fournisseurId = filter_var(
+        $_POST['fournisseur_id'] ?? null,
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1]]
+    );
+
+    $categorieId = filter_var(
+        $_POST['categorie_id'] ?? null,
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1]]
+    );
+
+    $prixValide = is_string($prix) &&
+        $prix !== '' &&
+        is_numeric($prix) &&
+        is_finite((float) $prix) &&
+        (float) $prix >= 0;
+
+    if (
+        $nom === '' ||
+        strlen($nom) > 50 ||
+        !$prixValide ||
+        $fournisseurId === false ||
+        $categorieId === false ||
+        !$this->model->fournisseurExists($fournisseurId) ||
+        !$this->model->categorieExists($categorieId)
+    ) {
+        Flight::render('medicament_edit', [
+            'medicament' => array_merge($medicament, $_POST),
+            'categories' => $this->model->getCategories(),
+            'fournisseurs' => $this->model->getFournisseurs(),
+            'error' => 'Veuillez vérifier les informations saisies.',
+        ]);
+        return;
+    }
+
+    try {
+        $this->model->updateMedicament(
+            $medicamentId,
+            $nom,
+            $description !== '' ? $description : null,
+            (float) $prix,
+            $fournisseurId,
+            $categorieId
+        );
+
+        Flight::redirect('/medicaments/' . $medicamentId);
+
+    } catch (\PDOException $e) {
+        Flight::render('medicament_edit', [
+            'medicament' => array_merge($medicament, $_POST),
+            'categories' => $this->model->getCategories(),
+            'fournisseurs' => $this->model->getFournisseurs(),
+            'error' => 'Erreur lors de la modification du médicament.',
+        ]);
+    }
+}
+
+    public function delete(string $id): void
+{
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        session_start();
+    }
+
+    if (
+        !isset($_SESSION['user']['id']) ||
+        !$this->authModel->authorize(
+            (int) $_SESSION['user']['id'],
+            'acces_admin'
+        )
+    ) {
+        Flight::render('access_denied');
+        return;
+    }
+
+    $medicamentId = filter_var(
+        $id,
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1]]
+    );
+
+    if (
+        $medicamentId === false ||
+        $this->model->getMedicamentById($medicamentId) === null
+    ) {
+        Flight::notFound();
+        return;
+    }
+
+    try {
+        $this->model->deleteMedicament($medicamentId);
+        Flight::redirect('/medicaments');
+
+    } catch (\PDOException $e) {
+        Flight::halt(500, 'Erreur lors de la suppression du médicament.');
+    }
+}
+
+
 }
