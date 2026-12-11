@@ -40,17 +40,17 @@ $activeSection = $activeSection ?? match (basename($_SERVER['PHP_SELF'])) {
     </div>
 
     <nav class="navbar">
-        <a href="medicaments"
+        <a href="/medicaments"
            class="<?= $activeSection === 'medicaments' ? 'active' : '' ?>">
             Medicaments
         </a>
 
-        <a href="clients"
+        <a href="/clients"
            class="<?= $activeSection === 'clients' ? 'active' : '' ?>">
             Clients
         </a>
 
-        <a href="commandes"
+        <a href="/commandes"
            class="<?= $activeSection === 'commandes' ? 'active' : '' ?>">
             Commandes
         </a>

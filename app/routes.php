@@ -27,5 +27,8 @@ Flight::route('GET /medicaments', [MedicamentController::class, 'getAllMedicamen
 Flight::route('GET /medicaments/@id', [MedicamentController::class, 'getMedicamentDetails']);
 
 Flight::route('GET /commandes', [App\Controllers\CommandeController::class, 'getAllCommandes']);
+
 Flight::route('GET /clients', [AuthController::class, 'adminclient']);
+Flight::route('GET /clients/create', [ClientController::class, 'create']);
+Flight::route('POST /clients/create', [ClientController::class, 'createPost']);
 Flight::route('GET /clients/@id', [ClientController::class, 'getClientDetails']);

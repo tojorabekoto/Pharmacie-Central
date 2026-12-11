@@ -6,16 +6,20 @@ namespace App\Controllers;
 
 use Flight;
 use App\model\ClientModel;
+use App\model\AuthModel;
+
 
 class ClientController
 {
     private const ITEMS_PER_PAGE = 13;
-
+    
     private ClientModel $model;
+    private AuthModel $authModel;
 
-    public function __construct()
+   public function __construct()
     {
         $this->model = new ClientModel();
+        $this->authModel = new AuthModel();
     }
 
     public function getAllClients(): void
@@ -67,4 +71,77 @@ class ClientController
             'listPage' => $listPage,
         ]);
     }
+
+    public function create(): void
+    {
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
+
+        if (
+            !isset($_SESSION['user']['id']) ||
+            !$this->authModel->authorize(
+                (int) $_SESSION['user']['id'],
+                'acces_admin'
+            )
+        ) {
+            Flight::render('access_denied');
+            return;
+        }
+
+        Flight::render('client_create');
+    }
+
+    public function createPost(): void
+    {
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
+
+        if (
+            !isset($_SESSION['user']['id']) ||
+            !$this->authModel->authorize(
+                (int) $_SESSION['user']['id'],
+                'acces_admin'
+            )
+        ) {
+            Flight::render('access_denied');
+            return;
+        }
+
+        $nom = trim($_POST['nom'] ?? '');
+        $prenom = trim($_POST['prenom'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $telephone = trim($_POST['telephone'] ?? '');
+
+        if ($nom === '' || $prenom === '') {
+            Flight::render('client_create', [
+                'error' => 'Le nom et le prénom sont obligatoires.',
+            ]);
+            return;
+        }
+
+        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            Flight::render('client_create', [
+                'error' => 'Adresse email invalide.',
+            ]);
+            return;
+        }
+
+        try {
+            $this->model->createClient(
+                $nom,
+                $prenom,
+                $email !== '' ? $email : null,
+                $telephone !== '' ? $telephone : null
+            );
+
+            Flight::redirect('/clients');
+
+        } catch (\PDOException $e) {
+            Flight::render('client_create', [
+                'error' => 'Erreur lors de la création du client.',
+            ]);
+        }
+    }        
 }

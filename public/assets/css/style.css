@@ -410,3 +410,39 @@ footer {
     color: #84918a;
     font-style: italic;
 }
+
+/* FORMULAIRE CLIENT */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    color: #263b33;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    padding: 12px;
+    border: 1px solid #dce9e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #15865d;
+}
+
+.form-error {
+    color: #dc5555;
+    background: #fff0f0;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}

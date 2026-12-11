@@ -23,10 +23,16 @@ class ClientModel
 
     public function listClients(int $limit, int $offset): array
     {
+        // $sql = 'SELECT id, nom, prenom, email, telephone
+        //         FROM client
+        //         ORDER BY nom, prenom, id
+        //         LIMIT :limit OFFSET :offset';
+
         $sql = 'SELECT id, nom, prenom, email, telephone
                 FROM client
-                ORDER BY nom, prenom, id
+                ORDER BY id DESC
                 LIMIT :limit OFFSET :offset';
+        
         $statement = $this->db->prepare($sql);
         $statement->bindValue(':limit', $limit, PDO::PARAM_INT);
         $statement->bindValue(':offset', $offset, PDO::PARAM_INT);
@@ -61,5 +67,24 @@ class ClientModel
         $statement->execute();
 
         return $statement->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function createClient(
+    string $nom,
+    string $prenom,
+    ?string $email,
+    ?string $telephone
+    ): bool {
+        $sql = 'INSERT INTO client (nom, prenom, email, telephone)
+                VALUES (:nom, :prenom, :email, :telephone)';
+
+        $statement = $this->db->prepare($sql);
+
+        return $statement->execute([
+            ':nom' => $nom,
+            ':prenom' => $prenom,
+            ':email' => $email,
+            ':telephone' => $telephone,
+        ]);
     }
 }

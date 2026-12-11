@@ -24,6 +24,9 @@
             <span class="count">
                 <?= $totalItems ?> clients
             </span>
+            <a href="/clients/create" class="btn-retour">
+                Ajouter un client
+            </a>
         </div>
 
         <div class="medicament-list">
