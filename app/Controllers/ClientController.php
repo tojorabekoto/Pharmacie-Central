@@ -51,10 +51,13 @@ class ClientController
         $client = $clientId === false ? null : $this->model->getClientById($clientId);
         if ($client === null) {
             Flight::response()->status(404);
+
             Flight::render('erreur', [
-                'basePath' => rtrim(Flight::request()->base, '/') . '/',
-                'listPage' => $listPage,
+                'titre' => 'Client introuvable',
+                'message' => 'Aucune fiche client ne correspond à cet identifiant.',
+                'returnUrl' => '/clients',
             ]);
+
             return;
         }
 

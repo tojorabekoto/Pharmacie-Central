@@ -31,6 +31,7 @@ class MedicamentController
         $offset = ($page - 1) * self::ITEMS_PER_PAGE;
 
         $medicaments = $this->model->getAllMedicaments(self::ITEMS_PER_PAGE, $offset);
+        
         Flight::render('medicament', [
             'medicaments' => $medicaments,
             'currentPage' => $page,
@@ -48,9 +49,17 @@ class MedicamentController
         }
 
         $medicament = $this->model->getMedicamentById($medicamentId);
+
         if ($medicament === null) {
-            Flight::notFound();
-            return;
+        Flight::response()->status(404);
+
+        Flight::render('erreur', [
+            'titre' => 'Médicament introuvable',
+            'message' => 'Aucun médicament ne correspond à cet identifiant.',
+            'returnUrl' => '/medicaments',
+        ]);
+
+        return;
         }
 
         Flight::render('medicament_detail', [

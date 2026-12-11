@@ -29,7 +29,7 @@
 | 4 | Cahier des charges lu et note de recherche commencée | Fini | 7/12/2026 |
 | 5 | Modèle de données et base SQLite | À faire | … |
 | 6 | Première entité de bout en bout (clients) | À faire | … |
-| 7 | Authentification et rôles | À faire | … |
+| 7 | Authentification et rôles | Fini | 11/12/2026 |
 | 8 | Maquettes et retours visuels | À faire | … |
 | 9 | Jalon de fin de séance | À faire | … |
 
@@ -213,7 +213,7 @@ Gestion des erreurs et tests du bon fonctionnement de l'application.
 | Connexion avec mot de passe haché | [x] | 8/12/2026 | ETU4289 |
 | Déconnexion | [x] | 8/12/2026 | ETU4289 |
 | Protection des pages selon le rôle | [x] | 8/12/2026 | ETU4289 |
-| Contrôle des droits sur chaque route | [ ] | … | … |
+| Contrôle des droits sur chaque route | [x] | 8/12/2026 | ETU4289 |
 
 **Test de sécurité réalisé (exemple : changer l'identifiant dans l'adresse) et résultat :**
 
