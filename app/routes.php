@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Controllers\HomeController;
 use App\Controllers\AuthController;
 use App\Controllers\ClientController;
+use App\Controllers\CommandeController;
 use App\Controllers\MedicamentController;
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
@@ -40,7 +41,13 @@ Flight::route('GET /medicaments/@id', [MedicamentController::class, 'getMedicame
 
 
 
-Flight::route('GET /commandes', [App\Controllers\CommandeController::class, 'getAllCommandes']);
+Flight::route('GET /commandes', [CommandeController::class, 'getAllCommandes']);
+Flight::route('GET /commandes/create', [CommandeController::class, 'create']);
+Flight::route('POST /commandes/create', [CommandeController::class, 'createPost']);
+Flight::route('GET /commandes/@id/edit', [CommandeController::class, 'edit']);
+Flight::route('POST /commandes/@id/edit', [CommandeController::class, 'update']);
+Flight::route('POST /commandes/@id/status', [CommandeController::class, 'changeStatus']);
+Flight::route('GET /commandes/@id', [CommandeController::class, 'detail']);
 
 
 

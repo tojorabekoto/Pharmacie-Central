@@ -23,6 +23,24 @@ php -S localhost:8000 -t public
 Avec XAMPP : copier le dossier `flight-app` dans `htdocs`, démarrer Apache, puis
 ouvrir http://localhost/flight-app/ (`mod_rewrite` doit être activé).
 
+## Base de données des commandes
+
+Le fichier SQLite fourni est prêt à l'emploi. Pour repartir d'une base vide,
+exécuter `db/schema.sql` puis `db/seed.sql` sur `db/pharmacie.db`.
+Pour mettre à jour une copie de l'ancienne base, arrêter l'application, faire une
+sauvegarde de la base, puis exécuter `db/migrate_etape2.sql` une fois, par exemple avec
+le client SQLite depuis la racine du projet.
+
+```powershell
+sqlite3 db/pharmacie.db ".read db/migrate_etape2.sql"
+```
+
+Les commandes historiques sont importées comme brouillons sans propriétaire.
+Le gestionnaire peut les retrouver dans la liste des commandes.
+Les comptes de démonstration de la base fournie et du jeu de données utilisent
+le mot de passe `0000`, par exemple `tonia@pharmacie.mg` pour un utilisateur et
+`camilla@pharmacie.mg` pour un gestionnaire.
+
 ## Structure
 
 | Chemin | Rôle |

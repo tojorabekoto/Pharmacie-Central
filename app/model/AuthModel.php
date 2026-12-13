@@ -6,6 +6,7 @@ namespace App\model;
 
 use App\config\Database;
 use PDO;
+use PDOException;
 
 class AuthModel
 {
@@ -21,14 +22,28 @@ class AuthModel
         $sql = "INSERT INTO user (nom, prenom, email, mot_de_passe)
                 VALUES (:nom, :prenom, :email, :password)";
 
-        $stmt = $this->db->prepare($sql);
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        $this->db->beginTransaction();
 
-        return $stmt->execute([
-            ':nom' => $nom,
-            ':prenom' => $prenom,
-            ':email' => $email,
-            ':password' => password_hash($password, PASSWORD_DEFAULT)
-        ]);
+        try {
+            $stmt = $this->db->prepare($sql);
+            $stmt->execute([
+                ':nom' => $nom,
+                ':prenom' => $prenom,
+                ':email' => $email,
+                ':password' => $hash,
+            ]);
+            $role = $this->db->prepare("INSERT INTO user_role (user_id, role_id)
+                SELECT ?, id FROM role WHERE nom = 'utilisateur'");
+            $role->execute([$this->db->lastInsertId()]);
+            if ($role->rowCount() !== 1) {
+                throw new PDOException('Le rôle utilisateur est absent.');
+            }
+            return $this->db->commit();
+        } catch (PDOException $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
     }
 
     public function findByEmail(string $email): array|false

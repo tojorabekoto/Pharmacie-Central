@@ -37,7 +37,7 @@
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
 | 1 | Produits et catégories | Fini | 11/12/2026 |
-| 2 | Commandes et lignes de commande | À faire | … |
+| 2 | Commandes et lignes de commande | Terminé | 14/12/2026 |
 | 3 | Tri, recherche et filtres | À faire | … |
 | 4 | Formulaires complets | À faire | … |
 | 5 | Suppression logique et suppression définitive | À faire | … |
@@ -69,22 +69,24 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tables `Order` et `OrderLine` ajoutées au schéma | [ ] | … | … |
-| Création d'une commande avec plusieurs lignes | [ ] | … | … |
-| Prix unitaire copié dans la ligne (`unit_price`) | [ ] | … | … |
-| Total de la commande recalculé à chaque modification des lignes | [ ] | … | … |
-| Statuts (draft, validated, delivered, cancelled) et changements de statut | [ ] | … | … |
-| Liste et détail d'une commande avec le client et les lignes | [ ] | … | … |
-| Un utilisateur ne modifie que ses propres commandes | [ ] | … | … |
-| Annulation d'une commande par le gestionnaire | [ ] | … | … |
+| Tables `Order` et `OrderLine` ajoutées au schéma | [x] | 14/12/2026 | ETU4389 |
+| Création d'une commande avec plusieurs lignes | [x] | 14/12/2026 | ETU4389 |
+| Prix unitaire copié dans la ligne (`unit_price`) | [x] | 14/12/2026 | ETU4389 |
+| Total de la commande recalculé à chaque modification des lignes | [x] | 14/12/2026 | ETU4389 |
+| Statuts (draft, validated, delivered, cancelled) et changements de statut | [x] | 14/12/2026 | ETU4389 |
+| Liste et détail d'une commande avec le client et les lignes | [x] | 14/12/2026 | ETU4389 |
+| Un utilisateur ne modifie que ses propres commandes | [x] | 14/12/2026 | ETU4389 |
+| Annulation d'une commande par le gestionnaire | [x] | 14/12/2026 | ETU4389 |
 
 **Explication en 3 lignes : comment le total d'une commande est calculé et pourquoi le prix unitaire est copié :**
 
-…
+Le total est la somme des quantités multipliées par le prix unitaire de chaque ligne.<br
+SQLite recalcule ce total après chaque ajout, modification ou retrait de ligne.<br
+Le prix du catalogue est copié dans `unit_price` à l'ajout pour conserver le prix de la commande après une variation du catalogue.
 
 **Test réalisé pour vérifier la règle des droits (exemple : un utilisateur ouvre la commande d'un autre) et résultat :**
 
-…
+Un premier utilisateur a créé une commande à deux lignes. Un second utilisateur a tenté de consulter, modifier et valider cette commande par requête HTTP et a reçu un refus 403 à chaque fois. Le gestionnaire a pu annuler la commande après sa validation par le propriétaire.
 
 ---
 
@@ -223,7 +225,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| 2 | Codex | Implémenter la gestion des commandes et de leurs lignes | Vérifications HTTP des droits, des statuts, des prix et des totaux, et essai de migration SQLite sur une copie | … |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 

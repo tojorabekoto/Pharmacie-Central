@@ -1,11 +1,15 @@
 
+<?php
+$activeSection = 'commandes';
+$commandesUrl = htmlspecialchars(rtrim(Flight::request()->base, '/') . '/commandes');
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Commandes - PharmaCare</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars(rtrim(Flight::request()->base, '/')) ?>/assets/css/style.css">
 </head>
 <body>
 
@@ -18,13 +22,19 @@
         <div class="section-header">
             <div>
                 <h1>Liste des commandes</h1>
-                <p>Consultez toutes les commandes enregistrées.</p>
             </div>
 
             <span class="count">
                 <?= $totalItems ?> commandes
             </span>
         </div>
+
+        <?php if ($canWrite): ?>
+            <a class="back-link" href="<?= $commandesUrl ?>/create">Nouvelle commande</a>
+        <?php endif; ?>
+        <?php if ($commandes === []): ?>
+            <p>Aucune commande enregistrée.</p>
+        <?php endif; ?>
 
         <div class="medicament-list">
 
@@ -36,16 +46,18 @@
                         <div class="medicament-icon">📦</div>
 
                         <div>
-                            <h3>Commande #<?= $commande["id"] ?></h3>
+                            <h3><a href="<?= $commandesUrl ?>/<?= (int) $commande['id'] ?>">Commande #<?= (int) $commande['id'] ?></a></h3>
                             <p class="item-description">
                                 <?= htmlspecialchars($commande["client_nom"] . " " . $commande["client_prenom"]) ?>
                                 · <?= htmlspecialchars($commande["date_commande"]) ?>
+                                · <?= htmlspecialchars($statusLabels[$commande['status']]) ?>
                             </p>
+                            <p class="item-description"><?= htmlspecialchars($commande['lignes'] ?? 'Aucune ligne') ?></p>
                         </div>
                     </div>
 
                     <span class="price">
-                        <?= number_format($commande["total"], 0, ',', ' ') ?> Ar
+                        <?= number_format((float) $commande['total'], 2, ',', ' ') ?> Ar
                     </span>
 
                 </div>

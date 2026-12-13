@@ -65,9 +65,19 @@ class ClientController
             return;
         }
 
+        $userId = (int) ($_SESSION['user']['id'] ?? 0);
+        $commandes = [];
+        if ($userId > 0) {
+            if ($this->authModel->authorize($userId, 'consulter_commandes')) {
+                $commandes = $this->model->getCommandesForClient($clientId);
+            } elseif ($this->authModel->authorize($userId, 'gerer_commandes')) {
+                $commandes = $this->model->getCommandesForClient($clientId, $userId);
+            }
+        }
+
         Flight::render('client_detail', [
             'client' => $client,
-            'commandes' => $this->model->getCommandesForClient($clientId),
+            'commandes' => $commandes,
             'listPage' => $listPage,
         ]);
     }

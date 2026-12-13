@@ -58,7 +58,7 @@
                                 <tr>
                                     <td>#<?= (int) $commande['id'] ?></td>
                                     <td><?= htmlspecialchars($commande['date_commande']) ?></td>
-                                    <td><?= number_format((float) $commande['total'], 0, ',', ' ') ?> Ar</td>
+                                    <td><?= number_format((float) $commande['total'], 2, ',', ' ') ?> Ar</td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>

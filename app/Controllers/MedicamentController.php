@@ -343,6 +343,10 @@ class MedicamentController
         Flight::redirect('/medicaments');
 
     } catch (\PDOException $e) {
+        if ($e->getCode() === '23000') {
+            Flight::halt(409, 'Ce médicament est lié à une commande et ne peut pas être supprimé.');
+            return;
+        }
         Flight::halt(500, 'Erreur lors de la suppression du médicament.');
     }
 }

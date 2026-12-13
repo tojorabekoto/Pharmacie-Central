@@ -8,10 +8,10 @@ BEGIN TRANSACTION;
 -- =====================================
 
 INSERT INTO user (id, nom, prenom, email, mot_de_passe) VALUES
-(1, 'Alice', 'Alice', 'admin@pharmacie.mg', '0000'),
-(2, 'Raly', 'Tonia', 'tonia@pharmacie.mg', '0000'),
-(3, 'Andry', 'Pal', 'pal@pharmacie.mg', '0000'),
-(4, 'Pista', 'Camilla', 'camilla@pharmacie.mg', '0000');
+(1, 'Alice', 'Alice', 'admin@pharmacie.mg', '$2y$12$Z3rE4bZrQciuih5eOtgiTeNB8znBvsY2nXRDDsyud3C/fQhlFA61O'),
+(2, 'Raly', 'Tonia', 'tonia@pharmacie.mg', '$2y$12$HYtNp/p0Csn72vdNZNb9WeZqLI7XITHjoilFcmfZ3N7u/rzpfMuaG'),
+(3, 'Andry', 'Pal', 'pal@pharmacie.mg', '$2y$12$M.u/wZ85sM0/MtIjk7r4duZerx6Xeu7Le3I9PZocyD30278cwz90G'),
+(4, 'Pista', 'Camilla', 'camilla@pharmacie.mg', '$2y$12$TMTp.YhIkJ/v.d067Q5QBuXcZjoBNaUyr7vbqhDQzXzJC9zs5AstS');
 
 -- =====================================
 -- 2. ROLES
@@ -47,7 +47,8 @@ INSERT INTO permission (id, nom) VALUES
 (7, 'gerer_commandes'),
 (8, 'consulter_medicaments'),
 (9, 'consulter_commandes'),
-(10, 'acces_admin');
+(10, 'acces_admin'),
+(11, 'superviser_commandes');
 
 -- =====================================
 -- 5. ROLE PERMISSION
@@ -70,7 +71,8 @@ INSERT INTO role_permission (role_id, permission_id) VALUES
 (3, 6),
 (3, 7),
 (3, 8),
-(3, 9);
+(3, 9),
+(3, 11);
 
 -- Visiteur : consultation uniquement
 INSERT INTO role_permission (role_id, permission_id) VALUES
@@ -131,18 +133,18 @@ VALUES
 INSERT INTO client (id, nom, prenom, email)
 SELECT id, nom, prenom, email FROM user WHERE id IN (2, 3);
 
-INSERT INTO commande
-(id, client_id, date_commande, total)
+INSERT INTO "Order"
+(id, client_id, date_commande)
 VALUES
-(1, 3, '2026-12-01 09:30:00', 14500),
-(2, 2, '2026-12-02 14:15:00', 9500);
+(1, 3, '2026-12-01 09:30:00'),
+(2, 2, '2026-12-02 14:15:00');
 
 -- =====================================
 -- 11. COMMANDE MEDICAMENT
 -- =====================================
 
-INSERT INTO commande_medicament
-(commande_id, medicament_id, prix_unitaire, quantite)
+INSERT INTO OrderLine
+(commande_id, medicament_id, unit_price, quantite)
 VALUES
 (1, 1, 1000, 2),
 (1, 2, 2500, 5),

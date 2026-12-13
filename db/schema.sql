@@ -87,23 +87,50 @@ create table client(
     telephone varchar(20)
 );
 
-create table commande(
+create table "Order"(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     client_id int not null,
+    user_id INTEGER,
     date_commande TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    total REAL NOT NULL DEFAULT 0,
-    foreign key (client_id) references client(id) ON DELETE CASCADE
+    status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'validated', 'delivered', 'cancelled')),
+    total REAL NOT NULL DEFAULT 0 CHECK (total >= 0),
+    foreign key (client_id) references client(id) ON DELETE CASCADE,
+    foreign key (user_id) references user(id) ON DELETE SET NULL
 );
 
-create table commande_medicament(
-    -- id INTEGER PRIMARY KEY AUTOINCREMENT,
+create table OrderLine(
     commande_id int not null,
     medicament_id int not null,
-    prix_unitaire REAL NOT NULL CHECK (prix_unitaire >= 0),
-    quantite INTEGER NOT NULL DEFAULT 0 CHECK (quantite > 0),
+    unit_price REAL NOT NULL CHECK (unit_price >= 0),
+    quantite INTEGER NOT NULL CHECK (typeof(quantite) = 'integer' AND quantite > 0),
     primary key (commande_id, medicament_id),
-    foreign key (commande_id) references commande(id) ON DELETE CASCADE,
-    foreign key (medicament_id) references medicament(id) ON DELETE CASCADE
+    foreign key (commande_id) references "Order"(id) ON DELETE CASCADE,
+    foreign key (medicament_id) references medicament(id) ON DELETE RESTRICT
 );
+
+CREATE INDEX order_user_idx ON "Order"(user_id);
+CREATE INDEX order_client_idx ON "Order"(client_id);
+CREATE INDEX order_line_medicament_idx ON OrderLine(medicament_id);
+
+CREATE TRIGGER order_line_insert_total AFTER INSERT ON OrderLine
+BEGIN
+    UPDATE "Order"
+    SET total = (SELECT SUM(quantite * unit_price) FROM OrderLine WHERE commande_id = NEW.commande_id)
+    WHERE id = NEW.commande_id;
+END;
+
+CREATE TRIGGER order_line_update_total AFTER UPDATE ON OrderLine
+BEGIN
+    UPDATE "Order"
+    SET total = COALESCE((SELECT SUM(quantite * unit_price) FROM OrderLine WHERE commande_id = "Order".id), 0)
+    WHERE id IN (OLD.commande_id, NEW.commande_id);
+END;
+
+CREATE TRIGGER order_line_delete_total AFTER DELETE ON OrderLine
+BEGIN
+    UPDATE "Order"
+    SET total = COALESCE((SELECT SUM(quantite * unit_price) FROM OrderLine WHERE commande_id = OLD.commande_id), 0)
+    WHERE id = OLD.commande_id;
+END;
 
 

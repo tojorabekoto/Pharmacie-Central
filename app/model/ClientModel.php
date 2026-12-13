@@ -55,15 +55,16 @@ class ClientModel
         return $client === false ? null : $client;
     }
 
-    public function getCommandesForClient(int $clientId): array
+    public function getCommandesForClient(int $clientId, ?int $userId = null): array
     {
         $statement = $this->db->prepare(
             'SELECT id, date_commande, total
-             FROM commande
-             WHERE client_id = :client_id
+             FROM "Order"
+             WHERE client_id = :client_id AND (:user_id IS NULL OR user_id = :user_id)
              ORDER BY date_commande DESC, id DESC'
         );
         $statement->bindValue(':client_id', $clientId, PDO::PARAM_INT);
+        $statement->bindValue(':user_id', $userId, $userId === null ? PDO::PARAM_NULL : PDO::PARAM_INT);
         $statement->execute();
 
         return $statement->fetchAll(PDO::FETCH_ASSOC);
