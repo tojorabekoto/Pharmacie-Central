@@ -27,7 +27,7 @@
 | 2 | Environnement installé | Fini | 7/12/2026 |
 | 3 | Premier « Hello » avec Flight | Fini | 7/12/2026 |
 | 4 | Cahier des charges lu et note de recherche commencée | Fini | 7/12/2026 |
-| 5 | Modèle de données et base SQLite | À faire | … |
+| 5 | Modèle de données et base SQLite | Fini | 9/12/2026 |
 | 6 | Première entité de bout en bout (clients) | À faire | … |
 | 7 | Authentification et rôles | Fini | 11/12/2026 |
 | 8 | Maquettes et retours visuels | À faire | … |
@@ -196,8 +196,8 @@ Gestion des erreurs et tests du bon fonctionnement de l'application.
 | Détail | [x] | 9/12/2026 | ETU4289 |
 | Page 404 pour un identifiant inexistant | [x] | 10/12/2026 | ETU4389 |
 | Formulaire de création avec validation côté serveur | [x] | 11/12/2026 | ETU4289 |
-| Modification | [ ] | … | … |
-| Suppression avec confirmation | [ ] | … | … |
+| Modification | [x] | 11/12/2026 | ETU4289 |
+| Suppression avec confirmation | [x] | 11/12/2026 | ETU4289 |
 
 **Choix techniques justifiés (organisation du code, gestion des erreurs, validation) :**
 
