@@ -62,3 +62,10 @@ Flight::route('POST /clients/@id/edit', [ClientController::class, 'update']);
 Flight::route('POST /clients/@id/delete', [ClientController::class, 'delete']);
 
 Flight::route('GET /clients/@id', [ClientController::class, 'getClientDetails']);
+
+
+Flight::route('GET /reinitialisation', [AuthController::class, 'reinitialisation']);
+Flight::route('POST /reinitialisation', [AuthController::class, 'resetPassword']);
+
+Flight::route('GET /reset-password', [AuthController::class, 'resetPasswordForm']);
+Flight::route('POST /reset-password', [AuthController::class, 'updatePassword']);

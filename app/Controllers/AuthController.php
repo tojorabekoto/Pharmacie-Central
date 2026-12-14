@@ -129,4 +129,79 @@ class AuthController
 
         Flight::render('access_denied');
     }
+
+    public function reinitialisation(): void
+    {
+        Flight::render('reinitialisation');
+    }
+
+    
+    public function resetPassword(): void
+    {
+        $email = trim($_POST['email'] ?? '');
+
+        if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            Flight::redirect('/forgot-password');
+            return;
+        }
+
+        try {
+            if (!$this->model->findByEmail($email)) {
+                Flight::redirect('/login');
+                return;
+            }
+
+            $token = $this->model->resetPassword($email);
+
+            $link = '/reset-password?token=' . urlencode($token);
+            Flight::render('reinitialisation', ['link' => $link]);
+            return;
+
+        } catch (\PDOException $e) {
+            Flight::JSON(['error' => $e->getMessage()], 500);
+            Flight::halt(500, 'Erreur lors de la réinitialisation du mot de passe.');
+        }
+    }
+
+    public function resetPasswordForm(): void
+    {
+        $token = trim($_GET['token'] ?? '');
+
+        Flight::render('reset_password', [
+            'token' => $token,
+            'error' => $token === '' ? 'Lien de réinitialisation invalide.' : '',
+        ]);
+    }
+
+    public function updatePassword(): void
+    {
+        $token = trim($_POST['token'] ?? '');
+        $password = $_POST['password'] ?? '';
+        $confirmation = $_POST['confirm_password'] ?? '';
+
+        if ($token === '' || strlen($password) < 4 || $password !== $confirmation) {
+            Flight::render('reset_password', [
+                'token' => $token,
+                'error' => 'Vérifiez le lien et saisissez deux mots de passe identiques (4 caractères minimum).',
+            ]);
+            return;
+        }
+
+        try {
+            if (!$this->model->updatePassword($token, $password)) {
+                Flight::render('reset_password', [
+                    'token' => '',
+                    'error' => 'Ce lien est invalide ou expiré. Demandez-en un nouveau.',
+                ]);
+                return;
+            }
+
+            Flight::redirect('/login');
+        } catch (\PDOException $e) {
+            Flight::halt(500, 'Erreur lors de la mise à jour du mot de passe.');
+        }
+    }
+
+
+    
 }

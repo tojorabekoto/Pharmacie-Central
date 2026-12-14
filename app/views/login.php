@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -40,7 +39,7 @@
                     <input type="checkbox" name="remember">
                     Se souvenir de moi
                 </label>
-                <a href="#">Mot de passe oublié ?</a>
+                <a href="/reinitialisation">Mot de passe oublié ?</a>
             </div>
 
             <button type="submit" class="auth-button">Se connecter</button>

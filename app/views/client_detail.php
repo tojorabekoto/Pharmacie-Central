@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
-    <title><?= htmlspecialchars($client['nom'] . ' ' . $client['prenom']) ?> - PharmaCare</title>
+    <title><?= htmlspecialchars($client['nom'] . ' ' . $client['prenom']) ?> - Pharmacie Central</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
