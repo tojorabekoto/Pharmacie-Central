@@ -50,10 +50,10 @@
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
 | Page de demande de réinitialisation | [x] | 14/12/2026 | ETU4289 |
-| Jeton aléatoire stocké avec une date d'expiration | [ ] | … | … |
-| Lien de réinitialisation envoyé (envoi réel ou simulé) | [ ] | … | … |
-| Page de saisie du nouveau mot de passe | [ ] | … | … |
-| Jeton à usage unique, invalidé après emploi | [ ] | … | … |
+| Jeton aléatoire stocké avec une date d'expiration | [x] | 14/12/2026 | ETU4289 |
+| Lien de réinitialisation envoyé (envoi réel ou simulé) | [x] | 14/12/2026 | ETU4289 |
+| Page de saisie du nouveau mot de passe | [x] | 14/12/2026 | ETU4289 |
+| Jeton à usage unique, invalidé après emploi | [x] | 14/12/2026 | ETU4289 |
 | Message identique que le compte existe ou non | [ ] | … | … |
 | Limite du nombre de demandes par adresse ou par période | [ ] | … | … |
 
