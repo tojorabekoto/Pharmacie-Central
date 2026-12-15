@@ -10,8 +10,28 @@ create table user(
     nom varchar(50) not null,
     prenom varchar(50) not null,
     email varchar(100) not null unique,
-    mot_de_passe varchar(255) not null
+    mot_de_passe varchar(255) not null,
+    email_verified_at TEXT,
+    pending_email TEXT,
+    email_token_hash TEXT,
+    email_token_expires_at INTEGER,
+    email_token_sent_at INTEGER
 );
+
+CREATE UNIQUE INDEX user_email_token_hash_idx ON user(email_token_hash);
+
+CREATE TABLE password_resets (
+    id INTEGER PRIMARY KEY,
+    email TEXT NOT NULL,
+    token_hash TEXT NOT NULL,
+    expires_at TEXT NOT NULL
+);
+
+CREATE TRIGGER user_email_clear_password_resets AFTER UPDATE OF email ON user
+WHEN OLD.email <> NEW.email
+BEGIN
+    DELETE FROM password_resets WHERE email IN (OLD.email, NEW.email);
+END;
 
 create table role(
     id INTEGER PRIMARY KEY AUTOINCREMENT,

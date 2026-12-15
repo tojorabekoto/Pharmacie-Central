@@ -37,7 +37,7 @@
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
 | 1 | Mot de passe oublié | À faire | … |
-| 2 | Vérification de l'adresse e-mail | À faire | … |
+| 2 | Vérification de l'adresse e-mail | Terminé | 15/12/2026 |
 | 3 | Journal des actions sensibles | À faire | … |
 | 4 | Historique des changements de statut des commandes | À faire | … |
 | 5 | Tests de sécurité de la partie 1 | À faire | … |
@@ -73,16 +73,16 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Champ de suivi de la vérification (par exemple `email_verified_at`) | [ ] | … | … |
-| Lien de vérification envoyé à l'inscription | [ ] | … | … |
-| Renvoi possible du lien | [ ] | … | … |
-| Accès limité tant que l'adresse n'est pas vérifiée | [ ] | … | … |
-| Changement d'adresse : nouvelle adresse vérifiée avant remplacement | [ ] | … | … |
-| Ancienne adresse conservée jusqu'à la confirmation | [ ] | … | … |
+| Champ de suivi de la vérification (par exemple `email_verified_at`) | [x] | 15/12/2026 | ETU4389 |
+| Lien de vérification envoyé à l'inscription | [x] | 15/12/2026 | ETU4389 |
+| Renvoi possible du lien | [x] | 15/12/2026 | ETU4389 |
+| Accès limité tant que l'adresse n'est pas vérifiée | [x] | 15/12/2026 | ETU4389 |
+| Changement d'adresse : nouvelle adresse vérifiée avant remplacement | [x] | 15/12/2026 | ETU4389 |
+| Ancienne adresse conservée jusqu'à la confirmation | [x] | 15/12/2026 | ETU4389 |
 
 **Règle retenue pour l'accès avant vérification (fonctions bloquées ou non) et justification :**
 
-…
+Avant la vérification, le catalogue des médicaments reste accessible, ainsi que la connexion, la déconnexion et la gestion du compte. Par contre, les commandes, les clients et l’administration sont bloqués. Cela permet de consulter le catalogue et de corriger les erreurs tout en protégeant les données. Après confirmation, les permissions du rôle sont activées.
 
 ---
 
@@ -155,7 +155,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Étape 2 | Codex | Implémenter la vérification de l’adresse e-mail et le changement d’adresse | Parcours HTTP et envoi SMTP local, expiration et usage unique des liens, migration et intégrité SQLite | … |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 

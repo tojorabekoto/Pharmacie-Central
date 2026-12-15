@@ -22,6 +22,10 @@
             <p>ou Connectez-vous à votre espace de gestion.</p>
         </div>
 
+        <?php if (!empty($notice)): ?>
+            <p role="status"><?= htmlspecialchars($notice, ENT_QUOTES, 'UTF-8') ?></p>
+        <?php endif; ?>
+
         <form action="/login" method="POST">
 
             <div class="form-group">

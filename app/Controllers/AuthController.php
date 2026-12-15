@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\EmailLink;
 use App\model\AuthModel;
 use Flight;
 
@@ -54,6 +55,8 @@ class AuthController
             }
 
             $this->model->register($nom, $prenom, $email, $password);
+            $user = $this->model->findByEmail($email);
+            $_SESSION['login_notice'] = $this->sendVerification($user, null);
 
             Flight::redirect('/login');
 
@@ -64,7 +67,9 @@ class AuthController
 
     public function login(): void
     {
-        Flight::render('login');
+        $notice = $_SESSION['login_notice'] ?? '';
+        unset($_SESSION['login_notice']);
+        Flight::render('login', ['notice' => $notice]);
     }
 
     public function loginPost(): void
@@ -89,6 +94,7 @@ class AuthController
         }
 
         session_regenerate_id(true);
+        unset($_SESSION['email_csrf']);
 
         $_SESSION['user'] = [
             'id' => $user['id'],
@@ -97,7 +103,122 @@ class AuthController
             'email' => $user['email']
         ];
 
-        Flight::redirect('/');
+        Flight::redirect($user['email_verified_at'] === null ? '/compte/email' : '/');
+    }
+
+    public function emailSettings(): void
+    {
+        $user = $this->account();
+        if (!$user) {
+            return;
+        }
+
+        $notice = $_SESSION['email_notice'] ?? '';
+        unset($_SESSION['email_notice']);
+        Flight::render('email_settings', [
+            'user' => $user,
+            'notice' => $notice,
+            'csrf' => $_SESSION['email_csrf'] ??= bin2hex(random_bytes(32)),
+        ]);
+    }
+
+    public function resendEmail(): void
+    {
+        $user = $this->account();
+        if (!$user || !$this->checkEmailForm()) {
+            return;
+        }
+
+        if ($user['email_verified_at'] === null || $user['pending_email'] !== null) {
+            $_SESSION['email_notice'] = $this->sendVerification($user, $user['pending_email']);
+        }
+        Flight::redirect('/compte/email');
+    }
+
+    public function changeEmail(): void
+    {
+        $user = $this->account();
+        if (!$user || !$this->checkEmailForm()) {
+            return;
+        }
+
+        $email = trim(is_string($_POST['email'] ?? null) ? $_POST['email'] : '');
+        $password = $_POST['password'] ?? null;
+        if (!is_string($password) || !password_verify($password, $user['mot_de_passe'])) {
+            $notice = 'Le mot de passe actuel est incorrect.';
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL) || strcasecmp($email, $user['email']) === 0) {
+            $notice = 'Saisissez une nouvelle adresse e-mail valide.';
+        } elseif ($this->model->findByEmail($email)) {
+            $notice = 'Cette adresse e-mail est indisponible.';
+        } else {
+            $notice = $this->sendVerification($user, $email);
+        }
+
+        $_SESSION['email_notice'] = $notice;
+        Flight::redirect('/compte/email');
+    }
+
+    public function confirmEmailForm(): void
+    {
+        Flight::response()->header('Referrer-Policy', 'no-referrer');
+        Flight::response()->header('Cache-Control', 'no-store');
+        Flight::render('email_confirm', ['token' => self::readEmailToken($_GET['token'] ?? null)]);
+    }
+
+    public function confirmEmail(): void
+    {
+        $token = self::readEmailToken($_POST['token'] ?? null);
+        $confirmed = $token !== '' && $this->model->confirmEmail($token);
+        if (!$confirmed) {
+            Flight::response()->status(400);
+        }
+        Flight::render('email_confirm', ['token' => '', 'confirmed' => $confirmed]);
+    }
+
+    private static function readEmailToken(mixed $token): string
+    {
+        return is_string($token) && preg_match('/\A[0-9a-f]{64}\z/', $token) ? $token : '';
+    }
+
+    private function sendVerification(array $user, ?string $pendingEmail): string
+    {
+        $token = $this->model->issueEmailToken($user, $pendingEmail);
+        if ($token === null) {
+            return 'Patientez une minute avant de demander un nouveau lien.';
+        }
+        return EmailLink::send($pendingEmail ?? $user['email'], 'Confirmation de votre adresse e-mail', '/verifier-email', $token)
+            ? 'Le lien de confirmation a été envoyé.'
+            : 'L’envoi du lien a échoué. Vous pourrez réessayer dans une minute depuis votre compte.';
+    }
+
+    private function account(): array|false
+    {
+        $user = $this->model->findById((int) ($_SESSION['user']['id'] ?? 0));
+        if (!$user) {
+            Flight::redirect('/login');
+        }
+        return $user;
+    }
+
+    private function checkEmailForm(): bool
+    {
+        $token = $_POST['csrf'] ?? null;
+        if (!is_string($token) || !isset($_SESSION['email_csrf']) || !hash_equals($_SESSION['email_csrf'], $token)) {
+            Flight::halt(403, 'Formulaire expiré. Rechargez la page du compte.');
+            return false;
+        }
+        return true;
+    }
+
+    public function admin(): void
+    {
+        $user = $_SESSION['user'] ?? null;
+        if (!$user || !$this->model->authorize((int) $user['id'], 'acces_admin')) {
+            Flight::response()->status(403);
+            Flight::render('access_denied');
+            return;
+        }
+        Flight::render('admin', ['user' => $user]);
     }
 
     public function logout(): void
@@ -141,24 +262,23 @@ class AuthController
         $email = trim($_POST['email'] ?? '');
 
         if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            Flight::redirect('/forgot-password');
+            Flight::redirect('/reinitialisation');
             return;
         }
 
         try {
-            if (!$this->model->findByEmail($email)) {
-                Flight::redirect('/login');
-                return;
+            $user = $this->model->findByEmail($email);
+            if ($user) {
+                $token = $this->model->resetPassword($user);
+                if ($token !== null) {
+                    EmailLink::send($email, 'Reinitialisation de votre mot de passe', '/reset-password', $token);
+                }
             }
 
-            $token = $this->model->resetPassword($email);
-
-            $link = '/reset-password?token=' . urlencode($token);
-            Flight::render('reinitialisation', ['link' => $link]);
+            Flight::render('reinitialisation', ['notice' => 'Si cette adresse est associée à un compte, un lien de réinitialisation vous sera envoyé.']);
             return;
 
         } catch (\PDOException $e) {
-            Flight::JSON(['error' => $e->getMessage()], 500);
             Flight::halt(500, 'Erreur lors de la réinitialisation du mot de passe.');
         }
     }

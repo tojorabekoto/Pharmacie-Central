@@ -20,6 +20,7 @@ $activeSection = $activeSection ?? match (basename($_SERVER['PHP_SELF'])) {
                 'UTF-8'
             ) ?>
         </strong>
+        <a href="/compte/email">Mon adresse e-mail</a>
         <a href="/logout" class="logout-link">Déconnexion</a>
     </div>
 

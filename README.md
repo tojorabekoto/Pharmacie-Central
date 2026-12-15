@@ -41,6 +41,39 @@ Les comptes de démonstration de la base fournie et du jeu de données utilisent
 le mot de passe `0000`, par exemple `tonia@pharmacie.mg` pour un utilisateur et
 `camilla@pharmacie.mg` pour un gestionnaire.
 
+## Vérification de l’adresse e-mail
+
+La base SQLite fournie inclut la vérification. Sur une copie plus ancienne,
+appliquer une fois `db/migrate_email_verification.sql`
+après avoir arrêté l’application et sauvegardé la base.
+
+```powershell
+sqlite3 db/pharmacie.db ".read db/migrate_email_verification.sql"
+```
+
+Les comptes existants doivent confirmer leur adresse depuis **Mon adresse e-mail**.
+La migration invalide les anciens liens de réinitialisation de mot de passe.
+Sur une base créée avec `db/schema.sql` et `db/seed.sql`, les quatre comptes fictifs
+du jeu de démonstration sont prévalidés.
+
+Configurer `APP_URL` avec l’URL publique de l’application et `MAIL_FROM` avec
+l’adresse expéditrice. L’application utilise `mail()` de PHP. Sous Windows,
+elle nécessite un serveur SMTP configuré dans PHP. Exemple avec un puits SMTP
+local déjà à l’écoute sur le port 1025.
+
+```powershell
+$env:APP_URL = 'http://localhost:8000'
+$env:MAIL_FROM = 'pharmacie@example.test'
+php -d SMTP=127.0.0.1 -d smtp_port=1025 -S localhost:8000 -t public
+```
+
+Après l’inscription, ouvrir le lien reçu puis cliquer sur **Confirmer mon
+adresse e-mail**. En cas d’expiration ou d’échec d’envoi, se connecter pour
+renvoyer le message. Un nouveau lien rend le précédent inutilisable. Les liens
+sont à usage unique, valables une heure, et les envois de confirmation sont
+espacés d’au moins une minute par compte. La réinitialisation du mot de passe
+utilise également cette configuration de messagerie.
+
 ## Structure
 
 | Chemin | Rôle |

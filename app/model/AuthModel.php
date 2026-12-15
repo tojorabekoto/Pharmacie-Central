@@ -56,6 +56,47 @@ class AuthModel
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
+    public function findById(int $id): array|false
+    {
+        $stmt = $this->db->prepare('SELECT * FROM user WHERE id = ?');
+        $stmt->execute([$id]);
+        return $stmt->fetch();
+    }
+
+    public function issueEmailToken(array $user, ?string $pendingEmail): ?string
+    {
+        $token = bin2hex(random_bytes(32));
+        $now = time();
+        $stmt = $this->db->prepare(
+            'UPDATE user
+             SET pending_email = ?, email_token_hash = ?, email_token_expires_at = ?, email_token_sent_at = ?
+             WHERE id = ? AND email = ? AND mot_de_passe = ?
+               AND email_token_hash IS ?
+               AND (email_token_sent_at IS NULL OR email_token_sent_at <= ?)'
+        );
+        $stmt->execute([
+            $pendingEmail, hash('sha256', $token), $now + 3600, $now,
+            $user['id'], $user['email'], $user['mot_de_passe'], $user['email_token_hash'], $now - 60,
+        ]);
+        return $stmt->rowCount() === 1 ? $token : null;
+    }
+
+    public function confirmEmail(string $token): bool
+    {
+        $stmt = $this->db->prepare(
+            'UPDATE user AS account
+             SET email = COALESCE(pending_email, email), email_verified_at = CURRENT_TIMESTAMP,
+                 pending_email = NULL, email_token_hash = NULL, email_token_expires_at = NULL,
+                 email_token_sent_at = NULL
+             WHERE email_token_hash = ? AND email_token_expires_at > ?
+               AND (pending_email IS NULL OR NOT EXISTS (
+                   SELECT 1 FROM user other WHERE other.email = account.pending_email AND other.id <> account.id
+               ))'
+        );
+        $stmt->execute([hash('sha256', $token), time()]);
+        return $stmt->rowCount() === 1;
+    }
+
     public function login(string $email, string $password): array|false
     {
         $user = $this->findByEmail($email);
@@ -97,79 +138,53 @@ class AuthModel
         return true;
     }
 
-    public function resetPassword(string $email): string
+    public function resetPassword(array $user): ?string
     {
-        // Generate a random token
         $token = bin2hex(random_bytes(32));
-
-        // Hash the token before storing it
-        $tokenHash = hash('sha256', $token);
-
-        // Expiration: 1 hour
-        $expiresAt = date('Y-m-d H:i:s', time() + 3600);
-
-        // Remove previous reset requests for this email
-        $delete = $this->db->prepare(
-            "DELETE FROM password_resets WHERE email = :email"
-        );
-
-        $delete->execute(['email' => $email]);
-
-        // Save the new token
-        $sql = "INSERT INTO password_resets
-                (email, token_hash, expires_at)
-                VALUES (:email, :token_hash, :expires_at)";
-
-        $stmt = $this->db->prepare($sql);
-
-        $stmt->execute([
-            'email' => $email,
-            'token_hash' => $tokenHash,
-            'expires_at' => $expiresAt
-        ]);
-
-        // Return original token for the reset link
-        return $token;
+        $this->db->beginTransaction();
+        try {
+            $delete = $this->db->prepare(
+                "DELETE FROM password_resets
+                 WHERE email = (SELECT email FROM user WHERE id = ? AND email = ?)
+                   AND expires_at <= datetime('now', '+59 minutes')"
+            );
+            $delete->execute([$user['id'], $user['email']]);
+            $stmt = $this->db->prepare(
+                "INSERT INTO password_resets (email, token_hash, expires_at)
+                 SELECT email, ?, datetime('now', '+1 hour') FROM user
+                 WHERE id = ? AND email = ?
+                   AND NOT EXISTS (SELECT 1 FROM password_resets WHERE password_resets.email = user.email)"
+            );
+            $stmt->execute([hash('sha256', $token), $user['id'], $user['email']]);
+            $this->db->commit();
+            return $stmt->rowCount() === 1 ? $token : null;
+        } catch (PDOException $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
     }
 
     public function updatePassword(string $token, string $newPassword): bool
     {
-        $tokenHash = hash('sha256', $token);
-
-        $sql = "SELECT email FROM password_resets
-                WHERE token_hash = :token_hash
-                AND expires_at > datetime('now')";
-
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute(['token_hash' => $tokenHash]);
-
-        $reset = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if (!$reset) {
-            return false;
-        }
-
         $passwordHash = password_hash($newPassword, PASSWORD_DEFAULT);
-
-        $update = $this->db->prepare(
-            "UPDATE user
-             SET mot_de_passe = :password
-             WHERE email = :email"
-        );
-
-        $update->execute([
-            'password' => $passwordHash,
-            'email' => $reset['email']
-        ]);
-
-        // Delete used token
-        $delete = $this->db->prepare(
-            "DELETE FROM password_resets WHERE token_hash = :token_hash"
-        );
-
-        $delete->execute(['token_hash' => $tokenHash]);
-
-        return true;
+        $tokenHash = hash('sha256', $token);
+        $this->db->beginTransaction();
+        try {
+            $update = $this->db->prepare(
+                "UPDATE user
+                 SET mot_de_passe = ?, pending_email = NULL, email_token_hash = NULL,
+                     email_token_expires_at = NULL, email_token_sent_at = NULL
+                 WHERE email = (SELECT email FROM password_resets
+                                WHERE token_hash = ? AND expires_at > datetime('now'))"
+            );
+            $update->execute([$passwordHash, $tokenHash]);
+            $delete = $this->db->prepare('DELETE FROM password_resets WHERE token_hash = ?');
+            $delete->execute([$tokenHash]);
+            $this->db->commit();
+            return $update->rowCount() === 1;
+        } catch (PDOException $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
     }
-    
 }

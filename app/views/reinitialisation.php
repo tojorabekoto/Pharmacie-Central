@@ -19,7 +19,7 @@
 
         <div class="auth-header">
             <h1>Reinitialisation du mot de passe</h1>
-            <p>Entrez votre adresse email pour recevoir un code de réinitialisation.</p>
+            <p>Entrez votre adresse e-mail pour recevoir un lien de réinitialisation.</p>
         </div>
 
         <form action="/reinitialisation" method="POST">
@@ -38,10 +38,8 @@
             <a href="/register">Créer un compte</a>
         </div>
 
-        <?php if (!empty($link)): ?>
-            <a href="<?= htmlspecialchars($link, ENT_QUOTES, 'UTF-8') ?>">
-                Lien de réinitialisation
-            </a>
+        <?php if (!empty($notice)): ?>
+            <p role="status"><?= htmlspecialchars($notice, ENT_QUOTES, 'UTF-8') ?></p>
         <?php endif; ?>
 
     </div>

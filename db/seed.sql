@@ -13,6 +13,9 @@ INSERT INTO user (id, nom, prenom, email, mot_de_passe) VALUES
 (3, 'Andry', 'Pal', 'pal@pharmacie.mg', '$2y$12$M.u/wZ85sM0/MtIjk7r4duZerx6Xeu7Le3I9PZocyD30278cwz90G'),
 (4, 'Pista', 'Camilla', 'camilla@pharmacie.mg', '$2y$12$TMTp.YhIkJ/v.d067Q5QBuXcZjoBNaUyr7vbqhDQzXzJC9zs5AstS');
 
+-- Comptes fictifs du jeu de démonstration.
+UPDATE user SET email_verified_at = CURRENT_TIMESTAMP WHERE id IN (1, 2, 3, 4);
+
 -- =====================================
 -- 2. ROLES
 -- =====================================
